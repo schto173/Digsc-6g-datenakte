@@ -4,9 +4,9 @@ Interaktiver Lernparcours (Digital Sciences, 6e) über Daten, Tracking, Social M
 
 ## Zugang
 
-**https://schto173.github.io/digsc-6g-datenakte/**
+**https://schto173.github.io/Digsc-6g-datenakte/**
 
-Lehrkräfte-Seite (Unterrichtsplan, Quellen, Zurücksetzen): https://schto173.github.io/digsc-6g-datenakte/#lehrer
+Lehrkräfte-Seite (Unterrichtsplan, Quellen, Zurücksetzen): https://schto173.github.io/Digsc-6g-datenakte/#lehrer
 
 ### Auf dem iPad installieren
 1. Link in **Safari** öffnen
@@ -22,3 +22,4 @@ Am Ende tippen die Schüler auf **„PDF erstellen und teilen“** und schicken 
 - Fortschritt bleibt nur lokal auf jedem iPad, es werden keine Daten übertragen.
 - Die installierte App und Safari haben getrennte Speicher: Schüler sollten immer die installierte App benutzen.
 - Änderungen an `main` sind nach ca. 1–10 Minuten auf den iPads (beim nächsten Öffnen mit Internet).
+- Achtung: Die Adresse unterscheidet Groß- und Kleinschreibung (großes **D** in `Digsc`).
