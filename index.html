@@ -12,9 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--ink:#111111;--mut:#555;--pan:#f1f1f1;--line:#d9d9d9;--red:#e4002b;--yel:#ffd60a;--ok:#0a7d3e}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141414;--ink:#f1f1f1;--mut:#aaa;--pan:#1f1f1f;--line:#333;--red:#ff4d5e;--ok:#3ecf7e}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141414;--ink:#f1f1f1;--mut:#aaa;--pan:#1f1f1f;--line:#333;--red:#ff4d5e;--ok:#3ecf7e}:root[data-theme=light]{color-scheme:light}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#555,#aaa);--pan:light-dark(#f1f1f1,#1f1f1f);--line:light-dark(#d9d9d9,#333);--red:light-dark(#e4002b,#ff4d5e);--yel:#ffd60a;--ok:light-dark(#0a7d3e,#3ecf7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:400}
