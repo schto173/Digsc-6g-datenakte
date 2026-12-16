@@ -536,43 +536,87 @@ const PDFMAP={'→':'->','≈':'ca.','×':'x','≠':'nicht gleich','✓':'OK','�
 const clean=s=>String(s==null?'':s).replace(/[→≈×≠✓…−‑]/g,c=>PDFMAP[c]).replace(/[^\x00-\xFF„“”‚‘’–—€•]/g,'');
 function buildPDF(){if(!window.jspdf)throw new Error('nolib');
  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
- const L=18,R=192,Wd=R-L;let y=20;
- const need=h=>{if(y+h>282){doc.addPage();y=20}};
- const txt=(s,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);doc.setTextColor(o.c||'#111111');
-  doc.splitTextToSize(clean(s),Wd-(o.ind||0)).forEach(ln=>{need(5.2);doc.text(ln,L+(o.ind||0),y);y+=(o.s||10.5)*0.47});y+=o.after==null?1.5:o.after};
- const head=s=>{y+=3;need(14);doc.setFillColor('#ffd60a');doc.rect(L,y-5,Wd,8,'F');txt(s,{b:1,s:13,after:3})};
- const d=new Date();
- doc.setFillColor('#111111');doc.rect(0,0,210,30,'F');doc.setTextColor('#ffd60a');doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Datenakte - Abgabe',L,19);y=40;
- txt('Name: '+(S.name||'-'),{b:1,s:13});txt('Klasse: '+(S.klasse||'-')+'     Datum: '+d.toLocaleDateString('de-LU')+' '+d.toLocaleTimeString('de-LU',{hour:'2-digit',minute:'2-digit'}));
- txt('Deckname: '+S.code+'     Rang: '+RK[rank(S.xp)][1]+'     XP: '+S.xp);
- txt('Missionen fertig: '+LV.filter(l=>S.tasks['L_'+l.id]).length+' von '+LV.length+'     Akten-Karten: '+cardCount()+' von '+CARD_IDS.length+'     Erfolge: '+S.ach.length+' von '+Object.keys(ACH).length);
- if(S.ach.length)txt('Erfolge: '+S.ach.map(a=>ACH[a]?ACH[a][0]:a).join(', '));
- head('Teilnahme je Mission');
- LV.forEach(l=>txt((l.no==='P'||l.no==='✓'?'':'Mission '+l.no+' - ')+l.t+':  '+l.tasks.map(k=>TL[k]+(S.tasks[k]?' [x]':' [ ]')).join(', '),{after:2}));
- head('Ergebnisse');
- const sc=(qs,key)=>{const A=S.ans[key]||{};const n=Object.keys(A).filter(k=>!isNaN(k)).length;return n<qs.length?'nicht fertig ('+n+'/'+qs.length+' beantwortet)':qs.filter((q,j)=>A[j]===q.c).length+' / '+qs.length};
- [['Einstiegs-Check (zählt nicht)',QZ,'quiz'],['Mission 1 Check',Q1,'q1'],['Mission 2 Check',Q2,'q2'],['Mission 3 Check',Q3G,'q3g'],['Mission 4 Swipe-Detektiv',QF,'fake'],['Mission 4 Check',Q3,'q3'],['Mission 5 Check',Q4,'q4']].forEach(r=>txt(r[0]+': '+sc(r[1],r[2]),{after:1}));
- const A=S.ans;if(A.cookie)txt('Cookie-Falle: '+String(A.cookie.t).replace('.',',')+' s, '+A.cookie.fails+'x in die Falle getappt',{after:1});
- if(A.biz&&A.biz.err!=null)txt('Geschäftsmodelle sortiert, Fehlversuche: '+A.biz.err,{after:1});
- if(A.laws&&A.laws.err!=null)txt('Gesetze sortiert, Fehlversuche: '+A.laws.err,{after:1});
- if(A.studio)txt('Fake-Studio: '+A.studio.likes+' Likes',{after:1});
- if(A.chest)txt('Mystery-Truhen geöffnet: '+A.chest.total,{after:1});
- if(A.lobby)txt('Lobby-Simulator: Gesetz '+(A.lobby.won?'gerettet':'nicht gerettet'),{after:1});
- if(S.vote)txt('Abstimmung KIDS Act: '+{ja:'dafür',nein:'dagegen',weiss:'unentschieden'}[S.vote]);
- head('Partneraufgaben');
- Object.keys(PT_).forEach((id,n)=>{const P=PT_[id],D=S.partner[id]||{who:'',a:[]};
-  txt('Mission '+(n+1)+': '+P.t+(S.tasks[id]?'':'  (nicht erledigt)'),{b:1,s:11.5,after:1});txt('Partner: '+(D.who||'-'),{after:1});
-  P.f.forEach((f,j)=>{txt(f,{b:1,s:10,ind:3,after:.5});txt((D.a[j]||'').trim()||'-',{ind:3,after:2})});y+=2});
- head('Abschlussprüfung');
- const F=S.final;
- if(!F||!F.done)txt('Nicht abgegeben.',{b:1,c:'#e4002b'});
- else{txt('Abgegeben am '+F.when+'   Punkte: '+F.score+' / '+FQ.length,{b:1,s:12});
-  FQ.forEach((q,i)=>{const a=F.ans[i];txt((i+1)+'. '+q.q,{b:1,s:10,after:.5});txt('Antwort: '+(a==null?'keine':q.o[a])+'   ['+(a===FKEY[i]?'richtig':'falsch')+']',{ind:3,s:10,c:a===FKEY[i]?'#0a7d3e':'#e4002b',after:2})});
-  FOPEN.forEach((f,k)=>{txt(f,{b:1,s:10.5,after:.5});txt((F.open[k]||'').trim()||'-',{ind:3,after:2.5})})}
- head('Mein Digital-Pakt');
- if(S.pakt.length)S.pakt.slice().sort((a,b)=>a-b).forEach(i=>txt('- '+PK[i],{after:1}));else txt('Keine Versprechen gewählt.');
- head('Mein Aha-Moment');txt((S.refl||'').trim()||'-');
- const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFontSize(8.5);doc.setTextColor('#777777');doc.setFont('helvetica','normal');doc.text(clean('Datenakte · '+(S.name||'')+' · '+(S.klasse||'')+' · Seite '+i+' von '+np),L,290)}
+ const M=16,W=178,PB=278,C={ink:'#111111',mut:'#666666',line:'#dddddd',pan:'#f4f4f4',yel:'#ffd60a',red:'#e4002b',ok:'#0a7d3e'};
+ let y=0;
+ const font=(s,b,c)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(s);doc.setTextColor(c||C.ink)};
+ const T=(s,x,yy,o)=>doc.text(clean(s),x,yy,o);
+ const wrap=(s,w,sz,b)=>{font(sz,b);return doc.splitTextToSize(clean(s),w)};
+ const lh=sz=>sz*.42+.7;
+ const newPage=()=>{doc.addPage();y=18};
+ const need=h=>{if(y+h>PB)newPage()};
+ const H2=(s,sub)=>{need(22);y+=5;font(14,1);T(s,M,y);doc.setDrawColor(C.yel);doc.setLineWidth(1.4);doc.line(M,y+2.2,M+W,y+2.2);y+=8;if(sub){font(9,0,C.mut);T(sub,M,y);y+=6}};
+ const mark=(x,yc,ok)=>{doc.setFillColor(ok?C.ok:C.red);doc.circle(x,yc,2.4,'F');doc.setDrawColor('#ffffff');doc.setLineWidth(.6);
+  if(ok){doc.line(x-1.2,yc,x-.3,yc+1);doc.line(x-.3,yc+1,x+1.3,yc-1.1)}else{doc.line(x-.9,yc-.9,x+.9,yc+.9);doc.line(x-.9,yc+.9,x+.9,yc-.9)}};
+ const bar=(x,yy,w,p,col)=>{doc.setFillColor(C.line);doc.roundedRect(x,yy,w,3,1.5,1.5,'F');if(p>0){doc.setFillColor(col);doc.roundedRect(x,yy,Math.max(3,w*p),3,1.5,1.5,'F')}};
+ const box=(title,body,o={})=>{let ls=wrap((body||'').trim()||'-',W-10,10);const tl=title?wrap(title,W-10,9.5,1):[];let first=true;
+  while(ls.length||first){const head=first?tl.length*lh(9.5)+2:0;let fit=Math.floor((PB-y-6-head)/lh(10));if(fit<1){newPage();continue}
+   const chunk=ls.splice(0,fit),h=head+chunk.length*lh(10)+6;doc.setFillColor(o.fill||C.pan);doc.setDrawColor(C.line);doc.setLineWidth(.2);doc.roundedRect(M,y,W,h,2,2,'FD');
+   let yy=y+5.5;if(first){font(9.5,1);tl.forEach(l=>{T(l,M+5,yy);yy+=lh(9.5)});yy+=2}font(10,0,(body||'').trim()?C.ink:C.mut);chunk.forEach(l=>{T(l,M+5,yy);yy+=lh(10)});
+   y+=h+3;first=false;if(ls.length)newPage()}};
+ const d=new Date(),ds=d.toLocaleDateString('de-LU')+', '+d.toLocaleTimeString('de-LU',{hour:'2-digit',minute:'2-digit'});
+ const F=S.final&&S.final.done?S.final:null;
+ const allT=LV.flatMap(l=>l.tasks).filter(k=>k!=='final'),doneT=allT.filter(k=>S.tasks[k]).length;
+ const pDone=['p1','p2','p3','p4','p5'].filter(k=>S.tasks[k]).length;
+ const CH=[[Q1,'q1'],[Q2,'q2'],[Q3G,'q3g'],[Q3,'q3'],[Q4,'q4']];let chOk=0,chAll=0;CH.forEach(([qs,k])=>{const A=S.ans[k]||{};chAll+=qs.length;chOk+=qs.filter((q,j)=>A[j]===q.c).length});
+
+ /* ---- page 1 ---- */
+ doc.setFillColor(C.ink);doc.rect(0,0,210,34,'F');font(24,1,C.yel);T('DATENAKTE',M,17);font(10,0,'#ffffff');T('Abgabe · Digital Sciences',M,25);
+ font(9,0,'#bbbbbb');T('Erstellt am '+ds,M+W,25,{align:'right'});
+ y=46;font(18,1);T(S.name||'Ohne Namen',M,y);font(11,1,C.red);T('Klasse '+(S.klasse||'-'),M+W,y,{align:'right'});
+ y+=6;font(9.5,0,C.mut);T(S.code+'  ·  Rang: '+RK[rank(S.xp)][1]+'  ·  '+S.xp+' XP  ·  '+cardCount()+'/'+CARD_IDS.length+' Akten-Karten  ·  '+S.ach.length+'/'+Object.keys(ACH).length+' Erfolge',M,y);
+ y+=8;
+ const kw=(W-3*4)/4,kpi=(i,label,big,small,hl,col)=>{const x=M+i*(kw+4);doc.setDrawColor(hl?C.ink:C.line);doc.setLineWidth(hl?.9:.3);doc.setFillColor(hl?C.yel:'#ffffff');doc.roundedRect(x,y,kw,34,2.5,2.5,'FD');
+  font(7.5,1,hl?C.ink:C.mut);T(label,x+4,y+7);font(hl?24:20,1,col||C.ink);T(big,x+4,y+21);font(8,0,hl?C.ink:C.mut);doc.splitTextToSize(clean(small),kw-8).slice(0,2).forEach((l,j)=>T(l,x+4,y+27.5+j*3.6))};
+ if(F)kpi(0,'ABSCHLUSSPRÜFUNG',F.score+' / '+FQ.length,Math.round(F.score/FQ.length*100)+' % · '+Math.round(F.score/FQ.length*60)+' / 60 Punkte',true);
+ else kpi(0,'ABSCHLUSSPRÜFUNG','–','nicht abgegeben',true,C.red);
+ kpi(1,'TEILNAHME',Math.round(doneT/allT.length*100)+' %',doneT+' von '+allT.length+' Aufgaben erledigt');
+ kpi(2,'PARTNERAUFGABEN',pDone+' / 5',pDone===5?'alle erledigt':(5-pDone)+' fehlen',false,pDone===5?C.ok:C.ink);
+ kpi(3,'MISSIONS-CHECKS',chOk+' / '+chAll,'richtig beantwortet');
+ y+=42;
+ doc.setDrawColor(C.ink);doc.setLineWidth(.4);doc.roundedRect(M,y,W,24,2,2,'S');font(8,1,C.mut);T('BEWERTUNG DER LEHRKRAFT',M+4,y+6);
+ font(10,0);T('Note:',M+4,y+16);doc.setLineWidth(.2);doc.line(M+16,y+16.5,M+48,y+16.5);T('Bemerkung:',M+56,y+16);doc.line(M+78,y+16.5,M+W-4,y+16.5);y+=32;
+
+ H2('Fortschritt je Mission');
+ LV.forEach(l=>{const k=l.tasks.filter(x=>S.tasks[x]).length,p=k/l.tasks.length;need(10);
+  font(10,1);T((l.no==='P'||l.no==='✓'?'':l.no+'  ')+l.t,M,y+2.5);bar(M+78,y,74,p,p===1?C.ok:C.red);font(10,1,p===1?C.ok:C.ink);T(k+'/'+l.tasks.length,M+W,y+2.5,{align:'right'});
+  const miss=l.tasks.filter(x=>!S.tasks[x]).map(x=>TL[x]);if(miss.length&&miss.length<l.tasks.length){y+=5.5;font(8,0,C.mut);T('fehlt: '+miss.join(', '),M+78,y+1)}
+  y+=7});
+
+ H2('Weitere Ergebnisse');
+ const row=(a,b)=>{need(7);font(9.5,0,C.mut);T(a,M,y);font(9.5,1);T(b,M+W,y,{align:'right'});doc.setDrawColor(C.line);doc.setLineWidth(.2);doc.line(M,y+1.8,M+W,y+1.8);y+=5.6};
+ const sc=(qs,key)=>{const A=S.ans[key]||{},n=Object.keys(A).filter(k=>!isNaN(k)).length;return n<qs.length?'nicht fertig':qs.filter((q,j)=>A[j]===q.c).length+' / '+qs.length};
+ row('Einstiegs-Check (zählt nicht)',sc(QZ,'quiz'));
+ CH.forEach(([qs,k],i)=>row('Check Mission '+(i+1),sc(qs,k)));
+ row('Swipe-Detektiv (Mission 4)',sc(QF,'fake'));
+ const A=S.ans;
+ if(A.cookie)row('Cookie-Falle',String(A.cookie.t).replace('.',',')+' s · '+A.cookie.fails+'x in die Falle');
+ if(A.biz&&A.biz.err!=null)row('Geschäftsmodelle sortiert','Fehlversuche: '+A.biz.err);
+ if(A.laws&&A.laws.err!=null)row('Gesetze sortiert','Fehlversuche: '+A.laws.err);
+ if(A.studio)row('Fake-Studio',A.studio.likes+' Likes');
+ if(A.chest)row('Mystery-Truhen geöffnet',String(A.chest.total));
+ if(A.lobby)row('Lobby-Simulator',A.lobby.won?'Gesetz gerettet':'Gesetz nicht gerettet');
+ if(S.vote)row('Abstimmung KIDS Act',{ja:'dafür',nein:'dagegen',weiss:'unentschieden'}[S.vote]);
+
+ /* ---- Prüfung ---- */
+ need(90);H2('Abschlussprüfung',F?'Abgegeben am '+F.when+' · '+F.score+' von '+FQ.length+' richtig':'Nicht abgegeben');
+ if(F){FQ.forEach((q,i)=>{const a=F.ans[i],ok=a===FKEY[i],ql=wrap((i+1)+'. '+q.q,W-12,10,1),al=wrap('Antwort: '+(a==null?'keine Antwort':q.o[a]),W-12,9.5);
+   const h=ql.length*lh(10)+al.length*lh(9.5)+4;need(h+2);mark(M+2.5,y-1,ok);font(10,1);ql.forEach((l,j)=>T(l,M+8,y+j*lh(10)));let yy=y+ql.length*lh(10)+.5;
+   font(9.5,0,ok?C.ok:C.red);al.forEach(l=>{T(l,M+8,yy);yy+=lh(9.5)});y=yy+1.5;doc.setDrawColor(C.line);doc.setLineWidth(.2);doc.line(M+8,y-1.5,M+W,y-1.5);y+=2.5});
+  y+=3;FOPEN.forEach((f,k)=>box('Offene Frage '+(k+1)+': '+f,F.open[k]))}
+
+ /* ---- Partner ---- */
+ H2('Partneraufgaben',pDone+' von 5 erledigt');
+ Object.keys(PT_).forEach((id,n)=>{const P=PT_[id],D=S.partner[id]||{who:'',a:[]};need(20);
+  font(11,1);T('Mission '+(n+1)+': '+P.t,M,y);font(9,1,S.tasks[id]?C.ok:C.red);T(S.tasks[id]?'erledigt':'nicht erledigt',M+W,y,{align:'right'});y+=5;
+  font(9,0,C.mut);T('Partner: '+(D.who||'-'),M,y);y+=4;P.f.forEach((f,j)=>box(f,D.a[j]));y+=3});
+
+ /* ---- Pakt ---- */
+ H2('Digital-Pakt');
+ if(S.pakt.length)S.pakt.slice().sort((a,b)=>a-b).forEach(i=>{const ls=wrap(PK[i],W-8,10);need(ls.length*lh(10)+2);doc.setFillColor(C.yel);doc.rect(M,y-2.6,2.5,2.5,'F');font(10);ls.forEach((l,j)=>T(l,M+6,y+j*lh(10)));y+=ls.length*lh(10)+1.5});
+ else{font(10,0,C.mut);T('Keine Versprechen gewählt.',M,y);y+=6}
+ H2('Mein Aha-Moment');box('',S.refl);
+
+ const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setDrawColor(C.line);doc.setLineWidth(.2);doc.line(M,286,M+W,286);font(8,0,C.mut);T('Datenakte · '+(S.name||'')+' · '+(S.klasse||''),M,290.5);T('Seite '+i+' von '+np,M+W,290.5,{align:'right'})}
  return doc}
 const fname=()=>('Datenakte_'+(S.klasse||'')+'_'+(S.name||'Schueler')).replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g,'_')+'.pdf';
 function pdfErr(e){$('#pdfmsg').textContent=e&&e.message==='nolib'?'Die PDF-Funktion konnte nicht geladen werden. Bitte die App neu laden (mit Internet).':'Das PDF konnte hier nicht erstellt werden. In der Vorschau ist das gesperrt – in der installierten App funktioniert es.'}
