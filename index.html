@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deine Datenakte</title>
-<meta name="claude:search" content="Ein installierbarer Lernparcours auf Deutsch für 12- bis 13-Jährige über Daten, Tracking, Social Media, Spiele-Währungen, Lootboxen, Dating-Apps, Fake News und wer im Internet Geld verdient. Mit Einstiegs-Check, Simulationen, Partneraufgaben, Abschlussquiz und PDF-Abgabe. Der Look ist eine rot-gelbe Geheimakte mit kräftiger Schrift.">
+<meta name="claude:search" content="Ein installierbares Lernspiel auf Deutsch für 12- bis 13-Jährige über Daten, Tracking, Social Media, Spiele-Währungen, Lootboxen, Dating-Apps, Fake News, Lobbyismus und wer im Internet Geld verdient. Mit Missionskarte, Rängen, Sammelkarten, Erfolgen, Minispielen wie Cookie-Falle, Fake-Studio, Swipe-Detektiv und Lobby-Simulator, Partneraufgaben, Abschlussquiz und PDF-Abgabe. Der Look ist eine rot-gelbe Geheimakte.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -12,64 +12,119 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#555,#aaa);--pan:light-dark(#f1f1f1,#1f1f1f);--line:light-dark(#d9d9d9,#333);--red:light-dark(#e4002b,#ff4d5e);--yel:#ffd60a;--ok:light-dark(#0a7d3e,#3ecf7e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#555,#aaa);--pan:light-dark(#f1f1f1,#1f1f1f);--line:light-dark(#d9d9d9,#333);--red:light-dark(#e4002b,#ff4d5e);--yel:#ffd60a;--ok:light-dark(#0a7d3e,#3ecf7e);--vio:#7048e8;--blu:#3a86ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:400}
-h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5vw,40px)}h3{font-size:22px}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(26px,5vw,38px)}h3{font-size:21px}
 a{color:var(--red)}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}.mut{color:var(--mut)}.small{font-size:14px}
-.btn{font:800 17px Archivo,sans-serif;min-height:48px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.alt{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{font:800 17px Archivo,sans-serif;min-height:48px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;box-shadow:0 4px 0 var(--red)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red)}.btn.alt{background:transparent;color:var(--ink);box-shadow:0 4px 0 var(--line)}.btn:disabled{opacity:.45;cursor:default;transform:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .band{padding:44px 0}.band.p{background:var(--pan)}.band.y{background:var(--yel);color:#111}.band.r{background:var(--red);color:#fff}
-.card{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:18px}
+.card{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.view{display:none}.view.on{display:block}
-.fact{margin:0 0 10px;font-family:"Archivo Black";font-size:clamp(44px,9vw,84px);line-height:1;color:var(--red)}
+.view{display:none}.view.on{display:block;animation:vin .35s}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.fact{margin:0 0 10px;font-family:"Archivo Black";font-size:clamp(40px,8vw,76px);line-height:1;color:var(--red)}
 .src{font-size:13px;color:var(--mut)}
 input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}textarea{min-height:110px;resize:vertical}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pp .35s}@keyframes pp{50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#hud{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--bg);padding-top:env(safe-area-inset-top)}
-#hud .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap;padding-block:6px}
-#hud a{color:var(--bg);text-decoration:none;font-family:"Archivo Black";font-size:20px}
-#hud .xp{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-weight:800}
-#hud .bar{width:110px;height:10px;background:#555;border-radius:9px;overflow:hidden}#hud .bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .5s}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--yel);color:#111;font-weight:800;padding:12px 20px;border-radius:12px;z-index:30;transition:transform .3s;max-width:90vw;text-align:center}
+#hud{position:sticky;top:0;z-index:20;background:#111;color:#fff;padding-top:env(safe-area-inset-top)}
+#hud .wrap{display:flex;align-items:center;gap:12px;min-height:58px;padding-block:6px}
+#hud .logo{color:#fff;text-decoration:none;font-family:"Archivo Black";font-size:19px}
+#hud .me{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+#hud .me svg{width:34px;height:34px}
+#hud .rk{font-size:12px;line-height:1.2}#hud .rk b{display:block;font-size:14px;color:var(--yel)}
+#hud .bar{width:90px;height:8px;background:#444;border-radius:9px;overflow:hidden;margin-top:3px}#hud .bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .6s}
+#hud .ib{background:#2a2a2a;color:#fff;border:0;border-radius:10px;min-width:44px;min-height:44px;font:800 13px Archivo;cursor:pointer;padding:0 10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+@media(max-width:560px){#hud .rk{display:none}#hud .logo{font-size:16px}}
+#combo{position:fixed;right:14px;top:calc(70px + env(safe-area-inset-top));z-index:25;background:var(--red);color:#fff;font:800 16px Archivo;padding:8px 14px;border-radius:999px;transform:scale(0);transition:transform .25s}
+#combo.on{transform:scale(1)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,160px);background:var(--yel);color:#111;font-weight:800;padding:12px 20px;border-radius:14px;z-index:45;transition:transform .3s;max-width:90vw;text-align:center;box-shadow:0 6px 0 #111}
 #toast.on{transform:translate(-50%,0)}
-.next{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.fxp{position:fixed;z-index:46;font:800 20px Archivo;color:var(--yel);-webkit-text-stroke:1px #111;pointer-events:none;animation:fly 1.1s forwards}
+@keyframes fly{to{transform:translateY(-70px);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:44}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#modal.on{display:flex}
+#modal .box{max-width:420px;width:100%;text-align:center;animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes zoom{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.akte{background:var(--yel);color:#111;border:4px solid #111;border-radius:18px;padding:22px;position:relative;box-shadow:0 10px 0 #111}
+.akte .k{font:800 13px Archivo;letter-spacing:.02em}.akte h2{margin:.2em 0 .4em}
+.akte .stamp{position:absolute;right:14px;top:14px;border:3px solid var(--red);color:#e4002b;font:800 12px "Archivo Black";padding:2px 8px;border-radius:6px;transform:rotate(8deg)}
+.lvlup{background:#111;color:#fff;border-radius:20px;padding:28px;border:4px solid var(--yel)}
+.lvlup .big{font-family:"Archivo Black";font-size:44px;color:var(--yel);margin:.1em 0}
 </style>
-<header id="hud"><div class="wrap"><a href="#start">Datenakte</a><span id="hname" class="small"></span><div class="xp"><span id="hxp">0 XP</span><div class="bar"><i id="hbar"></i></div><span id="hlvl" class="small"></span></div></div></header>
-<div id="toast" role="status"></div>
+<header id="hud"><div class="wrap">
+<a class="logo" href="#start">Datenakte</a>
+<div class="me"><span id="hav"></span><div class="rk"><b id="hrank">Rookie</b><span id="hxp">0 XP</span><div class="bar"><i id="hbar"></i></div></div>
+<a class="ib" href="#album" aria-label="Sammelalbum">Album <span id="hcards">0</span></a>
+<button class="ib" id="snd" aria-label="Ton an oder aus">Ton aus</button></div>
+</div></header>
+<div id="combo"></div><div id="toast" role="status"></div><canvas id="fx"></canvas>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
 
-<!-- ===== START ===== -->
+<!-- ===== START / MAP ===== -->
 <section class="view" id="v-start">
 <style>
-.hero{background:var(--yel);color:#111;padding:36px 0 40px}
+.hero{background:var(--yel);color:#111;padding:34px 0 40px;overflow:hidden}
 .hero .wrap{display:grid;gap:24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero p{font-size:19px;max-width:34em}.hero svg{width:100%;height:auto;max-height:360px}
-#namebox{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:16px;max-width:520px}
-#namebox input{border-color:#111;background:#fff;color:#111;min-height:48px}#namebox .btn{grid-column:1/-1;background:#111;color:#fff;border-color:#111}
-.lv{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
-.lv .no{font-family:"Archivo Black";font-size:15px;color:var(--red)}.lv h3{margin:0}.lv p{margin:0;color:var(--mut);font-size:15px}
-.lv .st{margin-top:auto;font-weight:800;font-size:14px}.lv.done{border-color:var(--ok)}.lv.done .st{color:var(--ok)}
-.badges{display:flex;flex-wrap:wrap;gap:10px}
-.bdg{border:2px dashed var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut)}.bdg.got{border:2px solid var(--red);color:var(--red)}
+.hero p{font-size:19px;max-width:34em}.hero .ill{width:100%;height:auto;max-height:340px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+#onb{background:#fff;color:#111;border:3px solid #111;border-radius:18px;padding:18px;max-width:560px;box-shadow:0 8px 0 #111}
+#onb input{border-color:#111;background:#fff;color:#111}
+.row2{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.avs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.avs button{border:3px solid transparent;border-radius:50%;padding:2px;background:none;cursor:pointer;width:58px;height:58px}
+.avs button.on{border-color:var(--red)}.avs svg{width:100%;height:100%}
+.cn{display:flex;align-items:center;gap:10px;font:800 18px Archivo;margin:6px 0 12px}
+.cn button{border:2px solid #111;background:#fff;color:#111;border-radius:10px;min-height:40px;padding:0 12px;font:800 14px Archivo;cursor:pointer}
+#prof{display:none;gap:18px;align-items:center;background:#111;color:#fff;border-radius:20px;padding:18px;max-width:560px;box-shadow:0 8px 0 var(--red)}
+#prof.on{display:flex}#prof svg{width:84px;height:84px;flex:none}
+#prof .nm{font:800 22px "Archivo Black"}#prof .rk2{color:var(--yel);font-weight:800}
+#prof .bar{height:12px;background:#444;border-radius:9px;overflow:hidden;margin:8px 0 4px}#prof .bar i{display:block;height:100%;background:var(--yel)}
+#prof .st{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+.map{position:relative;display:grid;gap:26px;padding:10px 0}
+.map::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;border-left:6px dashed var(--line);transform:translateX(-50%)}
+.node{position:relative;width:min(100%,460px);text-decoration:none;color:var(--ink);background:var(--bg);border:3px solid var(--ink);border-radius:20px;padding:16px 18px 16px 84px;display:block;transition:transform .15s;box-shadow:0 6px 0 var(--ink)}
+.node:nth-child(odd){justify-self:start}.node:nth-child(even){justify-self:end}
+@media(max-width:700px){.node{justify-self:center!important}.map::before{left:42px}}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.node .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 22px "Archivo Black";color:#fff;border:3px solid var(--ink)}
+.node h3{margin:0 0 2px}.node p{margin:0;font-size:14px;color:var(--mut)}
+.node .pg{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.node .pg i{display:block;height:100%;background:var(--ok)}
+.node.lock{opacity:.5;filter:grayscale(1);box-shadow:0 6px 0 var(--line);border-color:var(--line)}
+.node.done{border-color:var(--ok);box-shadow:0 6px 0 var(--ok)}
+.node .tag{position:absolute;right:12px;top:-12px;background:var(--red);color:#fff;font:800 12px Archivo;padding:3px 10px;border-radius:999px}
+.node.done .tag{background:var(--ok)}
+.node.here{animation:here 1.6s infinite}@keyframes here{50%{box-shadow:0 6px 0 var(--ink),0 0 0 8px rgba(255,214,10,.6)}}
 </style>
 <div class="hero"><div class="wrap">
 <div>
 <h1>Was weiß das Internet über dich?</h1>
-<p>Mehr, als du denkst. Und deine Lieblings-Apps sind nicht für deinen Spaß gebaut – sondern um an dir zu verdienen. Finde heraus, wie.</p>
-<div id="namebox"><input type="text" id="nm" maxlength="40" placeholder="Vor- und Nachname" autocomplete="off"><input type="text" id="kl" maxlength="10" placeholder="Klasse" autocomplete="off"><button class="btn" id="nmok">Akte öffnen</button></div>
-<p class="small" style="max-width:520px">Dein Name bleibt nur auf diesem iPad. Er kommt nur auf das PDF, das du am Ende abgibst.</p>
-<p id="hello" hidden style="font-weight:800"></p>
+<p>Mehr, als du denkst. Deine Lieblings-Apps sind nicht für deinen Spaß gebaut – sondern um an dir zu verdienen. Werde Agent, knack die Tricks und sammle alle Akten.</p>
+<div id="onb">
+<h3>Agenten-Ausweis</h3>
+<div class="row2"><input type="text" id="nm" maxlength="40" placeholder="Vor- und Nachname" autocomplete="off"><input type="text" id="kl" maxlength="10" placeholder="Klasse" autocomplete="off"></div>
+<p class="small" style="margin:8px 0 0">Wähle deinen Agenten:</p>
+<div class="avs" id="avs"></div>
+<div class="cn">Deckname: <span id="cname"></span><button id="reroll">Neu würfeln</button></div>
+<button class="btn" id="nmok" style="width:100%">Mission starten</button>
+<p class="small" style="margin:10px 0 0">Dein echter Name bleibt nur auf diesem iPad und kommt nur auf dein Abgabe-PDF.</p>
 </div>
-<svg viewBox="0 0 400 300" role="img" aria-label="Eine Geheimakte mit Foto-Umriss, geschwärzten Zeilen und rotem Stempel">
+<div id="prof"><span id="pav"></span><div style="flex:1"><div class="nm" id="pnm"></div><div class="rk2" id="prk"></div><div class="bar"><i id="pbar"></i></div><div class="st"><span id="pnx"></span><span id="pcd"></span><span id="pac"></span></div></div></div>
+</div>
+<svg class="ill" viewBox="0 0 400 300" role="img" aria-label="Eine Geheimakte mit Foto-Umriss, geschwärzten Zeilen und rotem Stempel">
 <path d="M30 60h150l20 22h170v200H30z" fill="#111"/><rect x="42" y="92" width="316" height="180" rx="6" fill="#fff"/>
 <rect x="62" y="112" width="90" height="110" fill="#e6e6e6"/><circle cx="107" cy="150" r="22" fill="#bbb"/><path d="M70 222c6-30 26-42 37-42s31 12 37 42z" fill="#bbb"/>
 <g fill="#111"><rect x="172" y="116" width="160" height="12"/><rect x="172" y="140" width="120" height="12"/><rect x="172" y="164" width="150" height="12"/><rect x="172" y="188" width="90" height="12"/><rect x="62" y="236" width="270" height="10"/><rect x="62" y="254" width="200" height="10"/></g>
@@ -78,32 +133,71 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 </svg>
 </div></div>
 <div class="band"><div class="wrap">
-<h2>Dein Parcours</h2>
-<p class="mut">Mach die Stationen der Reihe nach. Aufgaben mit <b>Partner</b> löst du mit deinem Nachbarn – jeder schreibt die Antworten in sein eigenes iPad. Am Ende gibst du alles als PDF ab.</p>
-<div class="grid" id="levels"></div>
+<h2>Missionskarte</h2>
+<p class="mut">Die nächste Station öffnet sich, sobald du die Hälfte der vorherigen geschafft hast. <b>Partner</b>-Aufgaben löst du mit deinem Nachbarn – jeder schreibt in sein eigenes iPad.</p>
+<div class="map" id="map"></div>
 </div></div>
-<div class="band p"><div class="wrap"><h2>Deine Abzeichen</h2><div class="badges" id="badges"></div></div></div>
 </section>
 
-<!-- shared quiz + partner styles -->
+<!-- shared styles for games -->
 <style>
+.shead{padding:40px 0 34px;position:relative;overflow:hidden}
+.shead .mis{display:inline-block;font:800 13px Archivo;border:3px solid currentColor;padding:3px 10px;border-radius:6px;transform:rotate(-3deg);margin-bottom:10px}
+.shead p{font-size:19px;max-width:38em}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.steps button{font:800 13px Archivo;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.steps button.d{background:#fff;color:#111;border-color:#fff}
+.mt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mt .no{font:800 13px Archivo;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px}
+.mt .xp{font:800 13px Archivo;color:var(--red)}
+.mt .ok{font:800 13px Archivo;color:var(--ok)}
 .qhead{font-weight:800;color:var(--red);font-size:14px}
-.qbar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--red)}
+.qbar{height:10px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--red);transition:width .4s}
 .opts{display:grid;gap:10px;margin:16px 0}
-.opt{font:600 17px Archivo;text-align:start;min-height:52px;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt{font:600 17px Archivo;text-align:start;min-height:54px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .1s}
+.opt:active{transform:translateY(3px)}
 .opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}.opt.sel{background:var(--ink);color:var(--bg)}.opt:disabled{cursor:default}
-.reveal{border-inline-start:6px solid var(--red);background:var(--pan);padding:14px 16px;border-radius:0 10px 10px 0;margin-bottom:16px}
+.reveal{border-inline-start:6px solid var(--red);background:var(--pan);padding:14px 16px;border-radius:0 12px 12px 0;margin-bottom:16px;animation:vin .3s}
 .reveal.r-ok{border-color:var(--ok)}.reveal .k{display:block;font-family:"Archivo Black";font-size:14px;color:var(--red);margin-bottom:4px}
 .qbox{max-width:760px}.qend .big{font-family:"Archivo Black";font-size:64px;margin:0;color:var(--red)}
-.partner{border:3px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg);color:var(--ink);max-width:820px}
-.partner .tag2{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.partner label{display:block;font-weight:800;margin:14px 0 6px}
-.partner .ok2{color:var(--ok);font-weight:800;margin-top:10px}
+.next{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.partner{border:3px solid var(--ink);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink);max-width:820px;box-shadow:0 8px 0 var(--vio)}
+.partner .tag2{display:inline-block;background:var(--vio);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.partner label{display:block;font-weight:800;margin:14px 0 6px}.partner .ok2{color:var(--ok);font-weight:800;margin-top:10px}
+/* drag sort */
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin:12px 0}
+.chip{font:800 16px Archivo;padding:10px 16px;min-height:48px;border-radius:12px;background:var(--ink);color:var(--bg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:1;box-shadow:0 4px 0 var(--red)}
+.chip.drag{z-index:30;cursor:grabbing;box-shadow:0 12px 24px rgba(0,0,0,.35);transition:none}
+.chip.sel{outline:3px solid var(--yel);outline-offset:2px}
+.chip.ok{background:var(--ok);box-shadow:none;cursor:default}
+.bks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.bk{border:3px solid var(--ink);border-radius:16px;padding:12px;min-height:130px;background:var(--pan);transition:background .2s}
+.bk.hot{background:var(--yel);color:#111}
+.bk h4{margin:0 0 8px;font:800 16px "Archivo Black"}.bk .in{display:flex;flex-wrap:wrap;gap:6px}
+.bk .in span{background:var(--ok);color:#fff;font:800 13px Archivo;padding:5px 10px;border-radius:8px}
+.log{list-style:none;padding:0;margin:10px 0 0}.log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;animation:vin .3s}
+/* hotspot */
+.hsw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:760px){.hsw{grid-template-columns:minmax(0,1fr)}}
+.scene{position:relative;user-select:none;-webkit-user-select:none}
+[data-h]{cursor:pointer;position:relative;border-radius:8px;transition:box-shadow .2s}
+[data-h].found{box-shadow:0 0 0 4px var(--red);animation:pp .35s}
+[data-h].found::after{content:attr(data-n);position:absolute;right:-10px;top:-10px;background:var(--red);color:#fff;font:800 12px Archivo;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;z-index:2}
+.miss{position:absolute;font:800 13px Archivo;background:#111;color:#fff;padding:4px 8px;border-radius:8px;pointer-events:none;animation:fly 1s forwards;z-index:3}
+.hsc{font:800 20px "Archivo Black"}
+/* swipe */
+.deck{position:relative;height:330px;max-width:420px;margin:10px auto}
+.sw{position:absolute;inset:0;border:3px solid var(--ink);border-radius:22px;background:var(--bg);padding:24px;display:flex;flex-direction:column;justify-content:center;font:800 20px Archivo;line-height:1.35;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 0 var(--ink);cursor:grab}
+.sw.back{transform:scale(.94) translateY(16px);opacity:.6;box-shadow:none}
+.sw small{display:block;font:600 14px Archivo;color:var(--mut);margin-top:12px}
+.sw .lab{position:absolute;top:18px;font:800 26px "Archivo Black";padding:4px 12px;border:4px solid;border-radius:10px;opacity:0}
+.sw .lab.l{left:18px;color:var(--red);transform:rotate(-12deg)}.sw .lab.r{right:18px;color:var(--ok);transform:rotate(12deg)}
+.swb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.swb .btn{min-width:110px}
 </style>
 
 <!-- ===== QUIZ ===== -->
 <section class="view" id="v-quiz">
-<div class="band y"><div class="wrap"><p class="small"><b>Station 0 · ca. 20 Minuten · allein</b></p><h1>Einstiegs-Check</h1><p>12 Fragen. Sei ehrlich – das hier zählt nicht als Note. Nach jeder Antwort wird ein Geheimnis gelüftet.</p></div></div>
+<div class="shead band y"><div class="wrap"><span class="mis">MISSION 0 · ALLEIN</span><h1>Einstiegs-Check</h1><p>12 Fragen. Sei ehrlich – das zählt nicht als Note. Richtige Antworten in Folge geben Combo-Bonus. Nach jeder Antwort wird ein Geheimnis gelüftet.</p></div></div>
 <div class="band"><div class="wrap"><div class="qbox" id="q-quiz"></div></div></div>
 </section>
 
@@ -111,28 +205,58 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 <section class="view" id="v-tracking">
 <style>
 .fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:2px solid var(--ink)}
-.fp div{padding:9px 4px;border-bottom:1px solid var(--line)}.fp div:nth-child(odd){color:var(--mut);font-size:15px}.fp div:nth-child(even){font-weight:800}
+.fp div{padding:9px 4px;border-bottom:1px solid var(--line);animation:vin .3s both}.fp div:nth-child(odd){color:var(--mut);font-size:15px}.fp div:nth-child(even){font-weight:800}
 .code{font-family:"Archivo Black";font-size:clamp(30px,7vw,54px);letter-spacing:.05em;color:var(--red)}
-.auc{list-style:none;padding:0;margin:16px 0}.auc li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);animation:pop .3s}
+.browser{border:3px solid var(--ink);border-radius:16px;overflow:hidden;max-width:640px;background:#fff;color:#111;position:relative;min-height:420px}
+.browser .url{background:#e9e9e9;padding:8px 12px;font:600 14px Archivo;display:flex;gap:8px;align-items:center}
+.browser .url span{background:#fff;border-radius:8px;padding:4px 10px;flex:1}
+.browser .art{padding:16px;filter:blur(2px)}.browser .art i{display:block;height:12px;background:#ddd;border-radius:6px;margin:10px 0}
+.cb{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:2px solid #111;border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:vin .3s}
+.cb h4{margin:0 0 6px;font:800 17px Archivo}.cb p{font-size:14px;margin:0 0 10px}
+.cb .bt{display:flex;gap:8px;flex-wrap:wrap}
+.cb .a{background:#16a34a;color:#fff;border:0;border-radius:10px;font:800 16px Archivo;padding:12px 18px;cursor:pointer;flex:1;min-height:48px}
+.cb .r{background:#fff;color:#111;border:2px solid #111;border-radius:10px;font:800 16px Archivo;padding:12px 18px;cursor:pointer;flex:1;min-height:48px}
+.cb .tiny{background:none;border:0;color:#aaa;font:600 11px Archivo;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:30px}
+.cb .tg{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:14px;gap:8px}
+.sw2{width:52px;height:30px;border-radius:999px;background:#16a34a;border:0;position:relative;cursor:pointer;flex:none}
+.sw2::after{content:"";position:absolute;top:3px;left:25px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw2.off{background:#bbb}.sw2.off::after{left:3px}
+.cstat{display:flex;gap:20px;font:800 16px Archivo;margin:10px 0;flex-wrap:wrap}.cstat b{color:var(--red);font-family:"Archivo Black";font-size:24px}
+.auc{list-style:none;padding:0;margin:16px 0}.auc li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);animation:vin .3s}
 .auc b.ms{font-family:"Archivo Black";color:var(--red)}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.adp{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}@media(max-width:760px){.adp{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:#111;color:#fff;border-radius:18px;padding:18px;border:3px solid var(--yel)}
+.pcard h3{color:var(--yel)}.pcard ul{margin:0;padding-inline-start:20px}
+.ads{display:grid;gap:10px}
+.ad{display:flex;justify-content:space-between;gap:10px;align-items:center;font:800 16px Archivo;text-align:start;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px;box-shadow:0 4px 0 var(--line)}
+.ad .v{font-family:"Archivo Black";color:var(--mut);white-space:nowrap}.ad.best{border-color:var(--ok);background:var(--ok);color:#fff}.ad.best .v{color:#fff}.ad.pick{outline:4px solid var(--yel)}
+.money{font:800 28px "Archivo Black";color:var(--ok)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .act{font:600 15px Archivo;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:start}.act.on{background:var(--ink);color:var(--bg)}
-.prof{display:grid;gap:10px}.prof div{border-inline-start:5px solid var(--red);padding:8px 12px;background:var(--pan);animation:pop .3s}.prof b{display:block}
+.prof2{display:grid;gap:10px}.prof2 div{border-inline-start:5px solid var(--red);padding:8px 12px;background:var(--pan);animation:vin .3s}.prof2 b{display:block}
 </style>
-<div class="band r"><div class="wrap"><p class="small"><b>Station 1 · Lektion 1</b></p><h1>Du bist gläsern</h1><p style="font-size:19px;max-width:36em">Du hast hier nur deinen Namen eingegeben. Trotzdem weiß diese Seite schon einiges über dich. Schau selbst.</p></div></div>
-<div class="band"><div class="wrap">
-<h2>1 · Das weiß diese Seite gerade über dich</h2>
+<div class="shead band r"><div class="wrap"><span class="mis">MISSION 1</span><h1>Du bist gläsern</h1><p>Du hast hier nur deinen Namen eingegeben. Trotzdem weiß diese App schon einiges über dich. Zeit, die Spione auszuspionieren.</p><div class="steps" data-steps="tracking"></div></div></div>
+<div class="band" id="m-fp"><div class="wrap">
+<div class="mt"><span class="no">1</span><h2 style="margin:0">Das weiß diese App über dich</h2></div>
 <p>Jede Webseite kann diese Infos ohne Frage abrufen. Diese App schickt nichts weg. Werbe-Webseiten tun das sehr wohl.</p>
 <div class="grid" style="align-items:start">
 <div class="fp" id="fp"></div>
 <div class="card"><p class="small mut" style="margin:0">Dein digitaler Fingerabdruck</p><div class="code" id="fpcode">…</div>
 <p>Aus all diesen Kleinigkeiten wird ein Code gebaut. Ganz <b>ohne Cookies</b> kann eine Seite dich damit wiedererkennen. Das nennt man <b>Fingerprinting</b>.</p>
-<p><b>Mit deinem Nachbarn:</b> Vergleicht eure Codes. Bei gleichen iPads ist der Code vielleicht gleich. Dann nehmen Tracker noch mehr dazu: deine Internet-Adresse, wie du tippst, wann du online bist, welche Seiten du besuchst.</p>
+<p><b>Mit deinem Nachbarn:</b> Vergleicht eure Codes. Sind sie gleich oder verschieden? Was glaubt ihr, warum?</p>
 <button class="btn" id="fpdone">Verglichen!</button></div>
 </div></div></div>
-<div class="band p"><div class="wrap">
-<h2>2 · Die Blitz-Auktion um dich</h2>
+
+<div class="band p" id="m-cookie"><div class="wrap">
+<div class="mt"><span class="no">2</span><h2 style="margin:0">Die Cookie-Falle</h2></div>
+<p style="max-width:42em">Drei Webseiten, drei Cookie-Fenster. Deine Mission: <b>Lehne alles ab</b> – so schnell wie möglich. Wer aus Versehen zustimmt, muss das Level neu starten.</p>
+<div class="cstat"><span>Level <b id="clv">1</b>/3</span><span>Zeit <b id="ctime">0,0</b> s</span><span>Tipps <b id="ctaps">0</b></span></div>
+<div class="browser" id="cbrowser"></div>
+<div id="cend" hidden class="card" style="margin-top:16px"></div>
+</div></div>
+
+<div class="band" id="m-auction"><div class="wrap">
+<div class="mt"><span class="no">3</span><h2 style="margin:0">Die Blitz-Auktion um dich</h2></div>
 <p style="max-width:40em">Jedes Mal, wenn du eine Seite mit Werbung öffnest, wird in Bruchteilen einer Sekunde um dich versteigert. Hier in Zeitlupe. Die Firmen sind erfunden, der Ablauf ist echt.</p>
 <button class="btn" id="aucgo">Nachrichtenseite öffnen</button>
 <ul class="auc" id="auc"></ul>
@@ -140,21 +264,29 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 <p><b>So oft am Tag</b> wurden die Daten eines Menschen in Europa im Schnitt bei solchen Auktionen verschickt. Das sind über <b>137.000 Mal im Jahr</b>. Und jeder Bieter bekommt deine Daten – auch die, die verlieren.</p>
 <p class="src">Quelle: Irish Council for Civil Liberties (ICCL), Bericht 2022</p></div>
 </div></div>
-<div class="band"><div class="wrap">
-<h2>3 · Bau ein Werbeprofil</h2>
-<p style="max-width:40em">Tippe an, was eine erfundene Schülerin namens Mia diese Woche gemacht hat. Rechts siehst du, was Werbefirmen daraus schließen können.</p>
-<div class="grid" style="align-items:start"><div class="acts" id="acts"></div><div><h3>Mias Profil</h3><div class="prof" id="prof"><p class="mut">Noch leer …</p></div></div></div>
+
+<div class="band p" id="m-adgame"><div class="wrap">
+<div class="mt"><span class="no">4</span><h2 style="margin:0">Rollentausch: Du bist die Werbefirma</h2></div>
+<p style="max-width:42em">Du bekommst Profile von Jugendlichen (alle erfunden). Wähle die Werbung, die bei dieser Person <b>am meisten Geld</b> bringt. Je besser du triffst, desto reicher wirst du.</p>
+<div id="adgame"></div>
+</div></div>
+
+<div class="band" id="m-profile"><div class="wrap">
+<div class="mt"><span class="no">5</span><h2 style="margin:0">Bau ein Werbeprofil</h2></div>
+<p style="max-width:40em">Tippe an, was die erfundene Schülerin Mia diese Woche gemacht hat. Rechts siehst du, was Werbefirmen daraus schließen.</p>
+<div class="grid" style="align-items:start"><div class="acts" id="acts"></div><div><h3>Mias Schattenprofil</h3><div class="prof2" id="mprof"><p class="mut">Noch leer …</p></div></div></div>
 <div class="card" id="profend" hidden style="margin-top:18px"><p><b>Das Unheimliche:</b> Mia hat nie gesagt, dass sie traurig oder unsicher ist. Die Firmen <i>erraten</i> es aus ihrem Verhalten. 2017 wurde ein internes Facebook-Papier bekannt, in dem stand, man könne erkennen, wann sich Jugendliche „unsicher“ oder „wertlos“ fühlen. Facebook sagte, man habe das nicht für Werbung genutzt.</p>
 <p>Viele glauben, das Handy höre heimlich mit. Forscher fanden dafür kaum Beweise. Die Firmen <b>brauchen das gar nicht</b> – dein Verhalten verrät genug.</p></div>
 </div></div>
+
 <div class="band y"><div class="wrap"><h2>Was du sofort tun kannst</h2><div class="grid">
 <div><h3>Tracking stoppen</h3><p>iPad: <b>Einstellungen → Datenschutz &amp; Sicherheit → Tracking</b> → „Apps erlauben, Tracking anzufordern“ ausschalten.</p></div>
 <div><h3>Standort prüfen</h3><p>Unter <b>Ortungsdienste</b>: Braucht ein Spiel wirklich deinen Standort? Wenn ja, nur „Beim Verwenden“.</p></div>
-<div><h3>Cookies ablehnen</h3><p>Bei Cookie-Fenstern nach <b>„Ablehnen“</b> oder „Nur notwendige“ suchen. Die Seite muss trotzdem funktionieren.</p></div>
+<div><h3>Cookies ablehnen</h3><p>Such nach <b>„Ablehnen“</b>, „Nur notwendige“ oder „Einstellungen“. Die Seite muss trotzdem funktionieren.</p></div>
 <div><h3>Inkognito ≠ unsichtbar</h3><p>Der private Modus löscht nur den Verlauf auf <b>deinem</b> Gerät. Die Seiten, das WLAN und dein Internetanbieter sehen trotzdem alles.</p></div>
 </div></div></div>
-<div class="band"><div class="wrap"><div id="p-p1"></div></div></div>
-<div class="band p"><div class="wrap"><h2>Station-1-Check</h2><div class="qbox" id="q-q1"></div></div></div>
+<div class="band" id="m-p1"><div class="wrap"><div id="p-p1"></div></div></div>
+<div class="band p" id="m-q1"><div class="wrap"><div class="mt"><span class="no">✓</span><h2 style="margin:0">Missions-Check</h2></div><div class="qbox" id="q-q1"></div></div></div>
 </section>
 
 <!-- ===== 2 SOCIAL ===== -->
@@ -163,37 +295,82 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 .flip{perspective:900px;min-height:190px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:start}
 .flip .in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .5s;transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
 .flip .f{background:linear-gradient(135deg,#ff8fab,#ffd60a);color:#111}.flip .f b{font-size:21px}.flip .f span{font-size:14px;margin-top:8px}
 .flip .b{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
+.studio{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:760px){.studio{grid-template-columns:minmax(0,1fr)}}
+.ig{align-self:start;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--bg);max-width:380px;box-shadow:0 10px 0 #ff8fab}
+.ig .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:800 15px Archivo}.ig .hd i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff8fab,#ffd60a);display:block}
+.ig svg{display:block;width:100%;height:auto;transition:filter .2s}
+.ig .ft{padding:10px 12px}.ig .likes{font:800 18px "Archivo Black"}.ig .cap{font-size:14px;margin-top:4px}
+.ctl label{display:block;font-weight:800;margin:14px 0 4px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{font:800 15px Archivo;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}
 .feed{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:700px){.feed{grid-template-columns:minmax(0,1fr)}}
-.phone{border:10px solid var(--ink);border-radius:30px;padding:16px;min-height:300px;display:flex;flex-direction:column;gap:12px;max-width:340px}
-.post{flex:1;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font-weight:800;font-size:20px;min-height:170px}
+.phone{border:10px solid var(--ink);border-radius:32px;padding:16px;min-height:320px;display:flex;flex-direction:column;gap:12px;max-width:340px}
+.post{flex:1;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font-weight:800;font-size:20px;min-height:180px;transition:background .3s}
 .post small{font-weight:600;font-size:13px;opacity:.85}
 .pb{display:flex;gap:8px}.pb .btn{flex:1;padding:8px}
 .wbar{display:grid;grid-template-columns:80px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
 .wbar span i{display:block;height:16px;border-radius:4px;transition:width .4s}
-.slot{font-family:"Archivo Black";font-size:26px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ink);border-radius:14px;margin:12px 0;padding:10px}
+.slotm{background:#111;border-radius:22px;padding:18px;border:4px solid var(--yel);max-width:420px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.reel{background:#fff;color:#111;border-radius:12px;height:86px;display:grid;place-items:center;font:800 15px Archivo;text-align:center;padding:6px;line-height:1.15}
+.reel.spin{animation:rl .12s linear infinite}@keyframes rl{50%{transform:translateY(4px);opacity:.6}}
+.slotm .res{color:var(--yel);font:800 18px Archivo;text-align:center;margin:12px 0;min-height:28px}
 </style>
-<div class="band" style="background:#ff8fab;color:#111"><div class="wrap"><p class="small"><b>Station 2 · Lektion 2</b></p><h1>Die perfekte Welt</h1><p style="font-size:19px;max-width:36em">Auf Social Media sind alle schön, reich, glücklich und immer im Urlaub. Zeit, hinter die Kulissen zu schauen.</p></div></div>
-<div class="band"><div class="wrap"><h2>1 · Feed gegen Wirklichkeit</h2><p>Tippe jede Karte an, um sie umzudrehen.</p><div class="grid" id="flips"></div></div></div>
-<div class="band p"><div class="wrap">
-<h2>2 · Trainiere einen Algorithmus</h2>
+<div class="shead band" style="background:#ff8fab;color:#111"><div class="wrap"><span class="mis">MISSION 2</span><h1>Die perfekte Welt</h1><p>Auf Social Media sind alle schön, reich, glücklich und immer im Urlaub. Zeit, selbst einen perfekten Fake zu bauen – und dann hinter die Kulissen zu schauen.</p><div class="steps" data-steps="social"></div></div></div>
+<div class="band" id="m-flip"><div class="wrap"><div class="mt"><span class="no">1</span><h2 style="margin:0">Feed gegen Wirklichkeit</h2></div><p>Tippe jede Karte an, um sie umzudrehen.</p><div class="grid" id="flips"></div></div></div>
+
+<div class="band p" id="m-studio"><div class="wrap">
+<div class="mt"><span class="no">2</span><h2 style="margin:0">Das Fake-Studio</h2></div>
+<p style="max-width:42em">Hier ist ein ganz normales Foto aus dem Zimmer. Mach daraus einen Post, der möglichst viele Likes bekommt. Ziel: <b>mehr als 600 Likes</b>.</p>
+<div class="studio">
+<div class="ig"><div class="hd"><i></i><span id="sthandle">@agent</span></div>
+<svg viewBox="0 0 300 330" id="stsvg" role="img" aria-label="Gezeichnetes Foto einer Person, das du bearbeitest">
+<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+<linearGradient id="gsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+<g id="bg0"><rect width="300" height="330" fill="#cfc6b8"/><rect y="250" width="300" height="80" fill="#9c8569"/><rect x="190" y="70" width="70" height="90" fill="#e9e2d6" transform="rotate(6 225 115)"/><path d="M10 250 q40-40 90-10 q10 30-90 30z" fill="#6b7280"/><path d="M210 260 q30-30 80 0v20h-80z" fill="#a16207"/><circle cx="40" cy="60" r="18" fill="#fff8" /></g>
+<g id="bg1" style="display:none"><rect width="300" height="330" fill="url(#gsky)"/><circle cx="240" cy="70" r="30" fill="#fde047"/><rect y="200" width="300" height="60" fill="#0ea5e9"/><rect y="250" width="300" height="80" fill="#fcd34d"/><path d="M30 210 q20-60 10-120 M40 90 q-30 0-40 20 M40 90 q30-5 40 15" stroke="#166534" stroke-width="6" fill="none"/></g>
+<g id="bg2" style="display:none"><rect width="300" height="330" fill="url(#gsun)"/><g fill="#1f2937"><rect x="0" y="170" width="40" height="160"/><rect x="45" y="130" width="35" height="200"/><rect x="85" y="190" width="50" height="140"/><rect x="200" y="150" width="40" height="180"/><rect x="245" y="110" width="55" height="220"/></g><rect y="270" width="300" height="60" fill="#374151"/></g>
+<g id="person"><path d="M80 330 q10-90 70-90 q60 0 70 90z" fill="#3a86ff" id="shirt"/><rect x="138" y="210" width="24" height="34" fill="#e8b08a"/>
+<circle cx="150" cy="175" r="48" fill="#f0c19c"/><path d="M102 170 q0-60 48-60 q50 0 48 62 q-10-30-48-34 q-36 2-48 32z" fill="#3b2a20"/>
+<circle cx="132" cy="178" r="5" fill="#111"/><circle cx="168" cy="178" r="5" fill="#111"/><path d="M135 200 q15 10 30 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="blem" fill="#d9644a"><circle cx="122" cy="196" r="3"/><circle cx="176" cy="160" r="2.5"/><circle cx="178" cy="199" r="3"/><circle cx="160" cy="150" r="2"/></g>
+<g id="bags" stroke="#b9876a" stroke-width="2" fill="none"><path d="M125 188 q7 4 14 0"/><path d="M161 188 q7 4 14 0"/></g></g>
+<g id="spon" style="display:none"><rect x="200" y="285" width="80" height="30" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><path d="M215 300 l20-8 l25 8" stroke="#e4002b" stroke-width="5" fill="none"/></g>
+<rect id="glow" width="300" height="330" fill="#fff" opacity="0" pointer-events="none"/>
+</svg>
+<div class="ft"><div class="likes"><span id="stlikes">0</span> Likes</div><div class="cap" id="stcap"><b>agent</b> Mein Zimmer</div></div></div>
+<div class="ctl">
+<label>Ort</label><div class="seg" id="stbg"><button data-b="0" class="on">Mein Zimmer</button><button data-b="1">Strand</button><button data-b="2">Rooftop</button></div>
+<label for="stlight">Licht</label><input type="range" id="stlight" min="0" max="100" value="40">
+<label for="stfilt">Beauty-Filter</label><input type="range" id="stfilt" min="0" max="100" value="0">
+<label>Extras</label><div class="seg" id="stx"><button data-x="spon">Sponsor-Sneaker (50 € von einer Firma)</button><button data-x="nofilter">#nofilter</button><button data-x="blessed">#blessed</button><button data-x="morning">#morningroutine</button></div>
+<div class="next"><button class="btn" id="stpost">Posten</button><button class="btn alt" id="streal" hidden>Wahrheit zeigen</button></div>
+<div id="stres" class="reveal" hidden></div>
+</div></div>
+</div></div>
+
+<div class="band" id="m-algo"><div class="wrap">
+<div class="mt"><span class="no">3</span><h2 style="margin:0">Trainiere einen Algorithmus</h2></div>
 <p style="max-width:40em">Du bist jetzt die App. Schau Posts an oder wisch sie weg – und beobachte, wie schnell der Feed nur noch eine Sache zeigt.</p>
 <div class="feed"><div class="phone"><div class="post" id="post"></div><div class="pb"><button class="btn alt" id="swipe">Wegwischen</button><button class="btn" id="watch">Lange anschauen</button></div><p class="small mut" id="pcount" style="margin:0"></p></div>
 <div><h3>Was der Algorithmus über dich lernt</h3><div id="wbars"></div><div class="card" id="algoend" hidden style="margin-top:14px"></div></div></div>
 </div></div>
-<div class="band"><div class="wrap">
-<h2>3 · Der Spielautomat in deiner Tasche</h2>
+
+<div class="band p" id="m-slot"><div class="wrap">
+<div class="mt"><span class="no">4</span><h2 style="margin:0">Der Spielautomat in deiner Tasche</h2></div>
 <div class="grid" style="align-items:start">
-<div><p>Zieh am Hebel, wie beim Herunterziehen zum Neuladen. Manchmal kommt etwas Tolles, meistens nicht. Genau das macht süchtig: Dein Gehirn weiß nie, wann die Belohnung kommt.</p>
-<div class="slot" id="slot">?</div><button class="btn" id="pull">Neu laden</button> <span class="mut small" id="pulls"></span></div>
+<div><p>Zieh am Hebel, wie beim Herunterziehen zum Neuladen. Manchmal kommt etwas Tolles, meistens nicht. Dein Gehirn weiß nie, wann die Belohnung kommt – genau das macht süchtig.</p>
+<div class="slotm"><div class="reels"><div class="reel" id="r0">?</div><div class="reel" id="r1">?</div><div class="reel" id="r2">?</div></div><div class="res" id="slotres"></div><button class="btn" id="pull" style="width:100%;background:var(--yel);color:#111;border-color:var(--yel)">Neu laden</button></div>
+<p class="mut small" id="pulls"></p></div>
 <div class="card"><h3>Die Tricks der Apps</h3>
 <p><b>Endloser Feed:</b> Es gibt kein Ende, also kein Signal zum Aufhören. Sein Erfinder, Aza Raskin, sagt heute öffentlich, dass er es bereut.</p>
 <p><b>Autoplay:</b> Das nächste Video startet, bevor du dich entscheidest.</p>
 <p><b>Streaks:</b> Wer einen Tag auslässt, verliert seine Serie. Das erzeugt Druck.</p>
 <p><b>Rote Zahlen:</b> Benachrichtigungen holen dich zurück, wenn du gerade etwas anderes machst.</p></div>
 </div></div></div>
+
 <div class="band r"><div class="wrap"><h2>Und die Firmen wissen es</h2><div class="grid">
 <div><p class="fact" style="color:#fff">1 von 3</p><p>Mädchen, die sich schon schlecht mit ihrem Körper fühlten, sagten in Instagrams <b>eigener</b> Forschung, dass Instagram das schlimmer macht. Das kam 2021 durch eine Whistleblowerin heraus.</p></div>
 <div><p class="fact" style="color:#fff">2026</p><p>In Los Angeles entschieden Geschworene: Meta und Google haben Instagram und YouTube <b>absichtlich süchtig machend</b> gebaut und hätten vor den Gefahren für Kinder warnen müssen. Die Firmen wollen sich dagegen wehren.</p><p class="small">Quelle: NPR, 25. März 2026</p></div>
@@ -203,61 +380,82 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 <div><h3>Feed umtrainieren</h3><p>Accounts entfolgen, bei denen du dich schlechter fühlst. Bei TikTok und Instagram kannst du „Nicht interessiert“ wählen.</p></div>
 <div><h3>Bildschirmzeit</h3><p>iPad: <b>Einstellungen → Bildschirmzeit</b>. Schau ehrlich nach, wie viele Stunden es diese Woche waren.</p></div>
 </div></div></div>
-<div class="band"><div class="wrap"><div id="p-p2"></div></div></div>
-<div class="band p"><div class="wrap"><h2>Station-2-Check</h2><div class="qbox" id="q-q2"></div></div></div>
+<div class="band" id="m-p2"><div class="wrap"><div id="p-p2"></div></div></div>
+<div class="band p" id="m-q2"><div class="wrap"><div class="mt"><span class="no">✓</span><h2 style="margin:0">Missions-Check</h2></div><div class="qbox" id="q-q2"></div></div></div>
 </section>
 
-<!-- ===== 3 GAMES / APPS ===== -->
+<!-- ===== 3 GAMES ===== -->
 <section class="view" id="v-games">
 <style>
 .shop{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:700px){.shop{grid-template-columns:minmax(0,1fr)}}
-.skin{background:#7048e8;color:#fff;border-radius:16px;padding:20px;text-align:center}
-.skin .gem{font-family:"Archivo Black";font-size:34px;color:var(--yel)}
+.skin{background:var(--vio);color:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 8px 0 #111}
+.skin svg{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+.skin .gem{font-family:"Archivo Black";font-size:32px;color:var(--yel)}
 .packs{display:grid;gap:10px}
-.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 17px Archivo;min-height:56px;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 17px Archivo;min-height:56px;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.pack:active{transform:translateY(3px)}
 .pack .bonus{background:var(--red);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
-.wallet{font-family:"Archivo Black";font-size:24px}
-.chest{font-family:"Archivo Black";font-size:24px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;margin:12px 0;padding:14px;background:#2b2b2b;color:#fff;transition:background .3s}
-.chest small{font:600 14px Archivo;opacity:.85}
+.wallet{font-family:"Archivo Black";font-size:22px}
+.chestw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:700px){.chestw{grid-template-columns:minmax(0,1fr)}}
+.chest{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:20px;padding:14px;background:#2b2b2b;color:#fff;transition:background .3s;font:800 22px "Archivo Black"}
+.chest svg{width:110px;height:90px}.chest.rattle svg{animation:shk .5s}
+.chest small{font:600 15px Archivo;opacity:.9;margin-top:6px}
 .odds{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:15px;margin:4px 0}.odds span i{display:block;height:14px;border-radius:4px}
+.cnt{font:800 18px Archivo;margin:10px 0}.cnt b{font-family:"Archivo Black";color:var(--red);font-size:26px}
+.gshop{background:#1e1b4b;color:#fff;border-radius:24px;padding:14px;max-width:420px;border:6px solid #111;font-size:14px}
+.gshop .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 14px Archivo;margin-bottom:10px}
+.gshop .gm{background:#312e81;border-radius:999px;padding:4px 10px}
+.gshop .timer{background:var(--red);border-radius:10px;padding:6px 10px;font:800 14px Archivo;text-align:center;margin-bottom:10px}
+.gshop .offer{background:#4c1d95;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gshop s{opacity:.7}.gshop .bv{background:var(--yel);color:#111;font:800 12px Archivo;padding:3px 8px;border-radius:999px}
+.gshop .en{background:#0f172a;border-radius:12px;padding:10px;margin-bottom:10px}.gshop .en i{display:block;height:10px;border-radius:5px;background:#334155;margin-top:6px}
+.gshop .fr{background:#065f46;border-radius:12px;padding:10px;margin-bottom:10px}
+.gshop .mb{background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:14px;padding:12px;margin-bottom:10px;font:800 15px Archivo}
+.gshop .dl{display:flex;gap:6px;margin-bottom:6px}.gshop .dl span{flex:1;background:#312e81;border-radius:8px;padding:6px 0;text-align:center;font:800 12px Archivo}.gshop .dl span.on{background:var(--ok)}
+.gshop .nav{display:flex;justify-content:space-around;margin-top:10px;opacity:.8}
 .trick{border-top:5px solid var(--ink);padding-top:10px}
 </style>
-<div class="band" style="background:#7048e8;color:#fff"><div class="wrap"><p class="small"><b>Station 3 · Lektion 2–3</b></p><h1>Gratis? Von wegen!</h1><p style="font-size:19px;max-width:38em">Deine Lieblings-Apps und -Spiele sind nicht gebaut, damit du Spaß hast. Sie sind gebaut, um möglichst viel Geld zu verdienen. Der Spaß ist der Köder.</p></div></div>
+<div class="shead band" style="background:var(--vio);color:#fff"><div class="wrap"><span class="mis">MISSION 3</span><h1>Gratis? Von wegen!</h1><p>Deine Lieblings-Apps und -Spiele sind nicht gebaut, damit du Spaß hast. Sie sind gebaut, um möglichst viel Geld zu verdienen. Der Spaß ist der Köder.</p><div class="steps" data-steps="games"></div></div></div>
 
-<div class="band"><div class="wrap">
-<h2>1 · Wie verdient deine App an dir?</h2>
-<p class="mut">Für jede App: Woher kommt das meiste Geld?</p>
-<div class="qbox" id="q-biz"></div>
+<div class="band" id="m-biz"><div class="wrap">
+<div class="mt"><span class="no">1</span><h2 style="margin:0">Wie verdient deine App an dir?</h2></div>
+<p>Zieh jede App in die richtige Kiste. Du kannst auch erst eine App antippen und dann die Kiste.</p>
+<div id="biz"></div>
 </div></div>
 
-<div class="band p"><div class="wrap">
-<h2>2 · Der Währungs-Trick</h2>
+<div class="band p" id="m-shop"><div class="wrap">
+<div class="mt"><span class="no">2</span><h2 style="margin:0">Der Währungs-Trick</h2></div>
 <p style="max-width:42em">In einem erfundenen Spiel willst du diesen Skin. Er kostet aber keine Euro, sondern <b>Kristalle</b>. Kauf so viele Kristall-Pakete, bis du ihn dir leisten kannst.</p>
 <div class="shop">
-<div class="skin"><p style="margin:0">Legendärer Skin „Nachtfalke“</p><p class="gem">1.350 Kristalle</p><p class="small" style="margin:0">Nur noch heute im Shop!</p></div>
+<div class="skin"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 l18 30 l32 6 l-22 24 l4 34 l-32-14 l-32 14 l4-34 l-22-24 l32-6z" fill="#ffd60a" stroke="#111" stroke-width="4"/><circle cx="50" cy="55" r="5" fill="#111"/><circle cx="70" cy="55" r="5" fill="#111"/></svg><p style="margin:0">Legendärer Skin „Nachtfalke“</p><p class="gem">1.350 Kristalle</p><p class="small" style="margin:0">Nur noch heute im Shop!</p></div>
 <div><div class="packs" id="packs"></div>
 <p class="wallet" id="wallet"></p>
-<div class="pb" style="display:flex;gap:8px"><button class="btn" id="buyskin" disabled>Skin kaufen</button><button class="btn alt" id="shopreset">Von vorn</button></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="buyskin" disabled>Skin kaufen</button><button class="btn alt" id="shopreset">Von vorn</button></div></div>
 </div>
 <div class="card" id="shopend" hidden style="margin-top:18px"></div>
 </div></div>
 
-<div class="band"><div class="wrap">
-<h2>3 · Die Mystery-Truhe</h2>
-<div class="grid" style="align-items:start">
+<div class="band" id="m-chest"><div class="wrap">
+<div class="mt"><span class="no">3</span><h2 style="margin:0">Die Mystery-Truhe</h2></div>
+<div class="chestw">
 <div><p>Eine Truhe kostet <b>150 Kristalle (etwa 1,50 €)</b>. Drin ist ein zufälliger Gegenstand. Du willst den <b>legendären Drachen</b>. Wie viele Truhen brauchst du?</p>
-<div class="chest" id="chest">Truhe<small>Tippe auf „Öffnen“</small></div>
-<button class="btn" id="open">Truhe öffnen</button> <span class="mut small" id="opened"></span>
+<div class="chest" id="chest"><svg viewBox="0 0 110 90" aria-hidden="true"><rect x="10" y="35" width="90" height="50" rx="6" fill="#a16207" stroke="#111" stroke-width="4"/><path d="M10 40 q45-40 90 0" fill="#ca8a04" stroke="#111" stroke-width="4"/><rect x="47" y="40" width="16" height="18" rx="3" fill="#ffd60a" stroke="#111" stroke-width="3"/></svg><span id="chtxt">Truhe</span><small id="chsub">Tippe auf „Öffnen“</small></div>
+<div class="cnt"><b id="opened">0</b> Truhen · <b id="spent">0,00 €</b></div>
+<button class="btn" id="open">Truhe öffnen</button>
 <div style="margin-top:14px" id="oddsbox"></div></div>
-<div class="card" id="chestinfo"><h3>Das ist Glücksspiel</h3><p>Du zahlst echtes Geld für eine Chance. Genau wie am Spielautomaten. Das „Fast!“ nach einer Niete ist Absicht: Knapp daneben fühlt sich an wie „gleich klappt’s“ – und du öffnest noch eine.</p>
+<div class="card"><h3>Das ist Glücksspiel</h3><p>Du zahlst echtes Geld für eine Chance. Genau wie am Spielautomaten. Das „So knapp!“ nach einer Niete ist Absicht: Knapp daneben fühlt sich an wie „gleich klappt’s“ – und du öffnest noch eine.</p>
 <p>Belgien hat bezahlte Lootboxen deshalb schon verboten. Bei Kontrollen der EU fanden Behörden Lootboxen in fast der Hälfte der untersuchten Spiele.</p></div>
 </div></div></div>
 
-<div class="band p"><div class="wrap">
-<h2>4 · Noch mehr Tricks in Spielen</h2>
+<div class="band p" id="m-spot"><div class="wrap">
+<div class="mt"><span class="no">4</span><h2 style="margin:0">Trick-Jagd im Spiele-Shop</h2></div>
+<p style="max-width:42em">In diesem erfundenen Shop verstecken sich <b>8 Tricks</b>, die dich zum Kaufen bringen sollen. Tippe sie an!</p>
+<div id="spot"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Noch mehr Tricks in Spielen</h2>
 <div class="grid">
-<div class="trick"><h3>Angst, etwas zu verpassen</h3><p>„Nur noch 23 Stunden!“ Der Shop wechselt jeden Tag, der Battle Pass läuft nach ein paar Wochen ab. Du sollst <b>jetzt</b> kaufen, ohne nachzudenken.</p></div>
-<div class="trick"><h3>Tägliche Belohnung</h3><p>Jeden Tag einloggen, sonst ist die Serie weg. Das Spiel trainiert dich, wiederzukommen – wie ein Haustier, das gefüttert werden will.</p></div>
 <div class="trick"><h3>Pay-to-win</h3><p>Wer zahlt, ist stärker oder schneller. Wer nicht zahlt, wartet ewig oder verliert. Frust ist Teil des Plans.</p></div>
 <div class="trick"><h3>Skins als Status</h3><p>Wer mit dem Standard-Outfit spielt, wird ausgelacht. Der Druck kommt von Freunden – das Geld geht an die Firma.</p></div>
 <div class="trick"><h3>Die „Wale“</h3><p>Ein kleiner Teil der Spieler bringt den größten Teil des Geldes. Spiele sind darauf gebaut, diese Spieler zu finden und immer weiter zahlen zu lassen.</p></div>
@@ -269,45 +467,49 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 </div></div>
 
 <div class="band r"><div class="wrap">
-<h2>5 · Dating-Apps: dasselbe Prinzip</h2>
+<h2>Dating-Apps: dasselbe Prinzip</h2>
 <div class="grid" style="align-items:start">
 <div><p style="font-size:19px">Dating-Apps sind erst ab 18. Aber ihr Geschäft zeigt den Trick besonders deutlich:</p>
 <p><b>Wer jemanden findet, löscht die App – und zahlt nichts mehr.</b> Für die Firma ist ein glücklicher Kunde ein verlorener Kunde.</p>
 <p>Darum: Gratis-Swipes sind begrenzt. Wer dich mag, ist verschwommen – sehen kannst du es nur gegen Geld. Für einen „Boost“, der dich sichtbarer macht, zahlt man extra.</p>
 <p>Tinder verlangte älteren Nutzern früher mehr Geld als jüngeren. Der Streit darüber vor Gericht wurde erst 2025 beigelegt.</p></div>
-<div style="background:#fff;color:#111;border-radius:14px;padding:18px"><p class="fact">3,5 Mrd. $</p><p>Umsatz machte die Match Group (Tinder, Hinge und andere) 2025 – von rund 14 Millionen Menschen, die bezahlen.</p><p class="src" style="color:#555">Quelle: Match-Group-Jahreszahlen 2025</p>
+<div style="background:#fff;color:#111;border-radius:16px;padding:18px"><p class="fact">3,5 Mrd. $</p><p>Umsatz machte die Match Group (Tinder, Hinge und andere) 2025 – von rund 14 Millionen Menschen, die bezahlen.</p><p class="src" style="color:#555">Quelle: Match-Group-Jahreszahlen 2025</p>
 <p><b>Erkennst du das Muster?</b> Energie, die sich langsam auflädt. Leben, die ausgehen. „Wer hat dein Profil angesehen?“ – nur mit Abo. Begrenzen, Neugier wecken, kassieren: Das findest du auch in Spielen und Social Media.</p></div>
 </div></div></div>
-
 <div class="band y"><div class="wrap"><h2>Was du tun kannst</h2><div class="grid">
 <div><h3>In Euro denken</h3><p>Rechne jeden Preis in echtes Geld um, bevor du kaufst. 1.000 V-Bucks sind keine Punkte, sondern rund 9 €.</p></div>
 <div><h3>Kaufsperre</h3><p>iPad: <b>Bildschirmzeit → Beschränkungen → Käufe im App Store</b> → In-App-Käufe nicht erlauben.</p></div>
 <div><h3>Eine Nacht drüber schlafen</h3><p>„Nur heute!“ kommt garantiert wieder. Wer morgen noch will, kann morgen kaufen.</p></div>
 </div></div></div>
-<div class="band"><div class="wrap"><div id="p-p3"></div></div></div>
-<div class="band p"><div class="wrap"><h2>Station-3-Check</h2><div class="qbox" id="q-q3g"></div></div></div>
+<div class="band" id="m-p3"><div class="wrap"><div id="p-p3"></div></div></div>
+<div class="band p" id="m-q3g"><div class="wrap"><div class="mt"><span class="no">✓</span><h2 style="margin:0">Missions-Check</h2></div><div class="qbox" id="q-q3g"></div></div></div>
 </section>
 
 <!-- ===== 4 FAKES ===== -->
 <section class="view" id="v-fakes">
 <style>
-.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
-.steps div{border-top:6px solid var(--ink);padding-top:10px}
-.steps div::before{counter-increment:s;content:"Frage " counter(s);font-family:"Archivo Black";color:var(--red);font-size:14px}
+.steps4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.steps4 div{border-top:6px solid var(--ink);padding-top:10px}
+.steps4 div::before{counter-increment:s;content:"Frage " counter(s);font-family:"Archivo Black";color:var(--red);font-size:14px}
 .cmp{display:grid;grid-template-columns:110px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:10px 0}.cmp span i{display:block;height:28px;border-radius:5px}
+.spost{background:#fff;color:#111;border:3px solid #111;border-radius:20px;padding:14px;max-width:440px;font-size:15px}
+.spost .u{display:flex;align-items:center;gap:8px;font-weight:800}.spost .u i{width:36px;height:36px;border-radius:50%;background:#ef4444;display:block}
+.spost .bc{background:#3a86ff;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.spost .img{height:150px;border-radius:12px;background:linear-gradient(160deg,#64748b,#1e293b);color:#fff;display:flex;align-items:flex-end;padding:8px;margin:10px 0;font-size:12px}
+.spost .st{display:flex;gap:16px;color:#555;font-weight:800;font-size:13px;margin-top:8px}
 </style>
-<div class="band" style="background:#3a86ff;color:#fff"><div class="wrap"><p class="small"><b>Station 4 · Lektion 3</b></p><h1>Wahr oder Fake?</h1><p style="font-size:19px;max-width:36em">Manche Posts sind wahr, manche gelogen – und manchmal ist die beste Antwort: Ich weiß es noch nicht.</p></div></div>
-<div class="band"><div class="wrap"><h2>1 · Das Detektiv-Spiel</h2><p class="mut">Die Posts sind für das Spiel erfunden oder nachgebaut.</p><div class="qbox" id="q-fake"></div></div></div>
+<div class="shead band" style="background:var(--blu);color:#fff"><div class="wrap"><span class="mis">MISSION 4</span><h1>Wahr oder Fake?</h1><p>Manche Posts sind wahr, manche gelogen – und manchmal ist die beste Antwort: Ich weiß es noch nicht. Wisch nach rechts für echt, nach links für Fake.</p><div class="steps" data-steps="fakes"></div></div></div>
+<div class="band" id="m-fake"><div class="wrap"><div class="mt"><span class="no">1</span><h2 style="margin:0">Swipe-Detektiv</h2></div><p class="mut">Die Posts sind für das Spiel erfunden oder nachgebaut.</p><div id="deck"></div></div></div>
 <div class="band p"><div class="wrap">
-<h2>2 · Warum Lügen schneller sind</h2>
+<h2>Warum Lügen schneller sind</h2>
 <p style="max-width:40em">Forscher des MIT haben 2018 Millionen Tweets untersucht. Falschmeldungen erreichten 1.500 Menschen etwa <b>sechsmal schneller</b> als wahre Meldungen. Der Grund sind nicht nur Bots: <b>Menschen</b> teilen Überraschendes und Aufregendes lieber.</p>
 <div class="cmp"><b>Wahr</b><span><i style="width:16%;background:var(--ok)"></i></span><span>1×</span></div>
 <div class="cmp"><b>Falsch</b><span><i style="width:100%;background:var(--red)"></i></span><span>6×</span></div>
 <p class="src">Quelle: Vosoughi, Roy &amp; Aral, Science, 2018</p>
 </div></div>
 <div class="band"><div class="wrap">
-<h2>3 · Die vier Detektiv-Fragen</h2>
-<div class="steps">
+<h2>Die vier Detektiv-Fragen</h2>
+<div class="steps4">
 <div><h3>Was fühle ich?</h3><p>Wut, Angst oder „Wow!“? Dann Stopp. Genau so werden Fakes gebaut.</p></div>
 <div><h3>Wer sagt das?</h3><p>Gibt es einen Namen, eine echte Zeitung, eine Quelle? „Teile das, bevor es gelöscht wird“ ist ein Warnsignal.</p></div>
 <div><h3>Was sagen andere?</h3><p>Neuen Tab öffnen und suchen. Profis lesen <b>seitlich</b>: Sie prüfen, was andere über die Quelle sagen.</p></div>
@@ -315,15 +517,19 @@ input[type=text],textarea{font:16px Archivo,sans-serif;width:100%;padding:10px 1
 </div>
 <div class="card" style="margin-top:20px"><h3>Und KI-Bilder?</h3><p>Komische Hände, verschwommener Text, zu perfekte Haut – das half früher. Die KI wird aber jede Woche besser. Darum zählt am Ende die <b>Quelle</b> mehr als dein Auge. Faktenchecker auf Deutsch: <a href="https://www.mimikama.org">Mimikama</a>, <a href="https://correctiv.org/faktencheck/">Correctiv</a>.</p></div>
 </div></div>
-<div class="band p"><div class="wrap"><div id="p-p4"></div></div></div>
-<div class="band"><div class="wrap"><h2>Station-4-Check</h2><div class="qbox" id="q-q3"></div></div></div>
+<div class="band p" id="m-case"><div class="wrap">
+<div class="mt"><span class="no">2</span><h2 style="margin:0">Der Fall „Eilmeldung“</h2></div>
+<p style="max-width:42em">Dieser Post geht gerade überall herum. Finde die <b>7 Warnsignale</b>, die zeigen, dass hier etwas faul ist.</p>
+<div id="case"></div>
+</div></div>
+<div class="band" id="m-p4"><div class="wrap"><div id="p-p4"></div></div></div>
+<div class="band p" id="m-q3"><div class="wrap"><div class="mt"><span class="no">✓</span><h2 style="margin:0">Missions-Check</h2></div><div class="qbox" id="q-q3"></div></div></div>
 </section>
 
 <!-- ===== 5 MONEY ===== -->
 <section class="view" id="v-money">
 <style>
 .calc{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
-input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .num{font-family:"Archivo Black";font-size:clamp(30px,6vw,46px);line-height:1.1}
 .tl{border-inline-start:4px solid var(--ink);margin-inline-start:8px;padding-inline-start:20px}
 .tl div{position:relative;padding:0 0 22px}.tl div::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
@@ -332,10 +538,22 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--yel);color:#111;margin-inline-start:6px}
 .lob{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:8px 0}.lob span i{display:block;height:24px;background:#fff;border-radius:4px}
 .vote{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lobby{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}@media(max-width:760px){.lobby{grid-template-columns:minmax(0,1fr)}}
+.parl{background:#111;color:#fff;border-radius:20px;padding:18px;border:4px solid var(--yel)}
+.parl .law{font:800 18px Archivo;margin-bottom:12px}
+.meter{height:34px;border-radius:999px;background:#333;position:relative;overflow:hidden;margin:10px 0}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);transition:width .6s,background .3s}
+.meter::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #fff}
+.meter b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px Archivo;z-index:1}
+.seats{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0}.seats i{aspect-ratio:1;border-radius:50%;background:var(--ok);transition:background .4s}.seats i.n{background:var(--red)}
+.budget{font:800 22px "Archivo Black";color:var(--yel)}
+.lact{display:grid;gap:10px}
+.la{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;font:800 15px Archivo;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px;box-shadow:0 4px 0 var(--line)}
+.la:disabled{opacity:.4;cursor:default}.la .c{white-space:nowrap;color:var(--red);font-family:"Archivo Black"}
 </style>
-<div class="band" style="background:#111;color:#fff"><div class="wrap"><p class="small" style="color:var(--yel)"><b>Station 5 · Lektion 3–4</b></p><h1>Folge dem Geld</h1><p style="font-size:19px;max-width:36em">Wenn etwas gratis ist, bist du nicht der Kunde. Du bist das, was verkauft wird: deine Zeit und deine Aufmerksamkeit.</p></div></div>
-<div class="band"><div class="wrap">
-<h2>1 · Wie viel bist du wert?</h2>
+<div class="shead band" style="background:#111;color:#fff"><div class="wrap"><span class="mis" style="color:var(--yel)">MISSION 5</span><h1>Folge dem Geld</h1><p>Wenn etwas gratis ist, bist du nicht der Kunde. Du bist das, was verkauft wird. Und wer viel Geld verdient, kann auch viel Einfluss kaufen.</p><div class="steps" data-steps="money"></div></div></div>
+<div class="band" id="m-calc"><div class="wrap">
+<div class="mt"><span class="no">1</span><h2 style="margin:0">Wie viel bist du wert?</h2></div>
 <div class="calc">
 <div class="card"><label for="mins"><b>Wie viele Minuten bist du an einem normalen Tag auf Social Media und YouTube?</b></label>
 <input type="range" id="mins" min="0" max="360" step="15" value="120"><p class="num" id="minsv">120 Minuten</p><p class="small mut">Tipp: Schau in Einstellungen → Bildschirmzeit nach.</p></div>
@@ -346,9 +564,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 <div class="card"><p class="fact">≈ 56 $</p><p>So viel bringt jeder Mensch, der Metas Apps täglich nutzt, im Schnitt pro Jahr ein (201 Mrd. $ ÷ 3,58 Mrd. Menschen).</p></div>
 </div>
 </div></div>
-<div class="band p"><div class="wrap">
-<h2>2 · Was tut die Politik?</h2>
-<p style="max-width:40em">Europa macht mehr Gesetze gegen Big Tech als jede andere Region. Aber vieles ist erst ein <b>Vorschlag</b>, und manches wird auch wieder aufgeweicht.</p>
+<div class="band p" id="m-laws"><div class="wrap">
+<div class="mt"><span class="no">2</span><h2 style="margin:0">Gesetz oder nur ein Plan?</h2></div>
+<p style="max-width:42em">Europa macht mehr Gesetze gegen Big Tech als jede andere Region. Aber was davon gilt schon? Sortiere!</p>
+<div id="laws"></div>
+<div id="lawtl" hidden style="margin-top:26px">
 <div class="tl">
 <div><b class="y">2018</b> · <b>Datenschutz-Grundverordnung (DSGVO)</b><br>Du darfst fragen, welche Daten eine Firma über dich hat, und sie löschen lassen. In Luxemburg brauchst du unter 16 Jahren die Zustimmung deiner Eltern, damit Apps deine Daten verarbeiten dürfen.</div>
 <div><b class="y">2024</b> · <b>Digital Services Act (DSA)</b><br>Große Plattformen dürfen Minderjährigen keine Werbung mehr zeigen, die auf ihrem Profil beruht. Manipulative Tricks im Design sind verboten.</div>
@@ -358,36 +578,41 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 <div class="v"><b class="y">Nov. 2026</b> · <b>Digital Fairness Act</b> <span class="tag">nur Vorschlag</span><br>Gegen endloses Scrollen und versteckte Influencer-Werbung. In Spielen: <b>bezahlte Lootboxen und Pay-to-win für Minderjährige verboten</b>, Spielwährungen müssen den echten Euro-Preis zeigen, für Kinder nur mit Erlaubnis der Eltern. Strafen bis 6 % des weltweiten Umsatzes. Die Spielebranche nennt das „nicht umsetzbar“.</div>
 </div>
 <div class="card" style="margin-top:10px"><h3>Und anderswo?</h3><p><b>Australien</b> verbietet Social Media unter 16 seit Dezember 2025. 4,7 Mio. Konten wurden gesperrt – aber der Anteil der unter 16-Jährigen mit eigenem Konto sank nur von etwa 52 % auf 42 %. Viele umgehen das Verbot. <b>Großbritannien</b> will ab Mai 2027 nachziehen.</p></div>
+</div>
+</div></div>
+<div class="band" id="m-lobby"><div class="wrap">
+<div class="mt"><span class="no">3</span><h2 style="margin:0">Der Lobby-Simulator</h2></div>
+<div id="lobby"></div>
 </div></div>
 <div class="band r"><div class="wrap">
-<h2>3 · Warum dauert das so lange?</h2>
+<h2>Warum dauert das so lange?</h2>
 <div class="grid" style="align-items:start">
-<div><p class="fact" style="color:#fff">151 Mio. €</p><p>So viel gibt die Digital-Branche <b>pro Jahr</b> aus, um Politiker in Brüssel zu beeinflussen. Das nennt man <b>Lobbyismus</b>. Mehr als je zuvor – und mehr als jede andere Branche.</p>
+<div><p class="fact" style="color:#fff">151 Mio. €</p><p>So viel gibt die Digital-Branche <b>pro Jahr</b> aus, um Politiker in Brüssel zu beeinflussen. Mehr als je zuvor – und mehr als jede andere Branche.</p>
 <div class="lob"><b>Ganze Branche</b><span><i style="width:100%"></i></span><b>151 Mio.</b></div>
 <div class="lob"><b>Meta allein</b><span><i style="width:6.6%"></i></span><b>10 Mio.</b></div>
 <div class="lob"><b>Apple</b><span><i style="width:4.6%"></i></span><b>7 Mio.</b></div>
 <div class="lob"><b>Microsoft</b><span><i style="width:4.6%"></i></span><b>7 Mio.</b></div>
 <p class="small">Big Tech hatte 2025 im Schnitt rund drei Treffen pro Arbeitstag mit EU-Politikern und Beamten. Quelle: Corporate Europe Observatory &amp; LobbyControl, Okt. 2025</p></div>
-<div style="background:#fff;color:#111;border-radius:14px;padding:18px"><h3>Aber ehrlich: Es ist nicht nur Lobbying</h3>
+<div style="background:#fff;color:#111;border-radius:16px;padding:18px"><h3>Aber ehrlich: Es ist nicht nur Lobbying</h3>
 <p><b>Altersprüfung</b> heißt: Irgendwer muss prüfen, wie alt du bist. Dafür braucht es wieder Daten.</p>
 <p><b>Freiheit:</b> Jugendliche finden online auch Freunde, Hilfe und Infos. Ein Verbot nimmt das auch weg.</p>
 <p><b>Umgehen:</b> Australien zeigt, dass viele Kinder Verbote austricksen.</p>
 <p><b>Druck aus den USA:</b> Die US-Regierung kritisiert EU-Strafen gegen US-Firmen scharf.</p>
 <p>Kritiker sagen außerdem: Altersgrenzen ändern nichts am Geschäftsmodell – dem Sammeln von Daten und dem Fesseln an den Bildschirm.</p></div>
 </div></div></div>
-<div class="band"><div class="wrap">
-<h2>4 · Deine Meinung</h2>
+<div class="band" id="m-vote"><div class="wrap">
+<div class="mt"><span class="no">4</span><h2 style="margin:0">Deine Stimme</h2></div>
 <div class="card"><h3>Soll Social Media in der EU für unter 15-Jährige nur noch mit Eltern-Konto erlaubt sein?</h3>
 <div class="vote" id="vote"><button class="btn alt" data-v="ja">Ja, dafür</button><button class="btn alt" data-v="nein">Nein, dagegen</button><button class="btn alt" data-v="weiss">Weiß noch nicht</button></div>
 <p id="voted" hidden></p></div>
-<div style="margin-top:20px" id="p-p5"></div>
 </div></div>
-<div class="band p"><div class="wrap"><h2>Station-5-Check</h2><div class="qbox" id="q-q4"></div></div></div>
+<div class="band p" id="m-p5"><div class="wrap"><div id="p-p5"></div></div></div>
+<div class="band" id="m-q4"><div class="wrap"><div class="mt"><span class="no">✓</span><h2 style="margin:0">Missions-Check</h2></div><div class="qbox" id="q-q4"></div></div></div>
 </section>
 
 <!-- ===== FINAL ===== -->
 <section class="view" id="v-final">
-<div class="band" style="background:#111;color:#fff"><div class="wrap"><p class="small" style="color:var(--yel)"><b>Abschlussquiz · Lektion 4 · allein</b></p><h1>Die große Prüfung</h1><p style="font-size:19px;max-width:36em">12 Fragen und 2 Fragen zum Schreiben. Du hast <b>nur einen Versuch</b> und siehst die Lösungen nicht sofort. Deine Lehrkraft bewertet das Ergebnis aus deinem PDF.</p></div></div>
+<div class="shead band" style="background:#111;color:#fff"><div class="wrap"><span class="mis" style="color:var(--yel)">ABSCHLUSSPRÜFUNG · ALLEIN</span><h1>Die große Prüfung</h1><p>12 Fragen und 2 Fragen zum Schreiben. Du hast <b>nur einen Versuch</b> und siehst die Lösungen nicht sofort. Deine Lehrkraft bewertet das Ergebnis aus deinem PDF.</p></div></div>
 <div class="band"><div class="wrap"><div class="qbox" id="final"></div></div></div>
 </section>
 
@@ -400,7 +625,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .chk b.ok{color:var(--ok)}.chk b.no{color:var(--red)}
 #pdfmsg{font-weight:800}
 </style>
-<div class="band y"><div class="wrap"><p class="small"><b>Abschluss</b></p><h1>Digital-Pakt und Abgabe</h1><p>Wähle mindestens drei Versprechen, schreib deinen Gedanken auf und erstelle dein PDF.</p></div></div>
+<div class="shead band y"><div class="wrap"><span class="mis">ABSCHLUSS</span><h1>Digital-Pakt und Abgabe</h1><p>Wähle mindestens drei Versprechen, schreib deinen Gedanken auf und erstelle dein PDF.</p></div></div>
 <div class="band"><div class="wrap" style="max-width:820px">
 <h2>1 · Mein Digital-Pakt</h2><div id="pakt"></div>
 <h2 style="margin-top:36px">2 · Mein Aha-Moment</h2>
@@ -408,11 +633,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 <textarea id="refl" style="margin-top:8px" placeholder="Mindestens zwei Sätze …"></textarea>
 <h2 style="margin-top:36px">3 · Dein Stand</h2><ul class="chk" id="chk"></ul>
 <h2 style="margin-top:36px">4 · Abgeben</h2>
-<p>Das PDF enthält deinen Namen, deine Klasse, alle Partneraufgaben, deine Ergebnisse und dein Abschlussquiz. Fehlt noch etwas, steht es im PDF als „nicht erledigt“.</p>
+<p>Das PDF enthält deinen Namen, deine Klasse, deinen Rang, alle Partneraufgaben, deine Ergebnisse und dein Abschlussquiz. Fehlt noch etwas, steht es im PDF als „nicht erledigt“.</p>
 <div class="next"><button class="btn" id="pdfshare">PDF erstellen und teilen</button><button class="btn alt" id="pdfsave">PDF speichern</button></div>
 <p id="pdfmsg" class="small"></p>
 <div class="card" style="margin-top:28px"><h3>Wenn online etwas schiefläuft</h3><p>Mobbing, Erpressung, ein Account gehackt, etwas Unheimliches gesehen? Rede mit jemandem, dem du vertraust. In Luxemburg hilft die <b>BEE SECURE Helpline: 8002 1234</b> – kostenlos und anonym. Und das <b>Kanner-Jugendtelefon: 116 111</b>.</p></div>
 </div></div>
+</section>
+
+<!-- ===== ALBUM ===== -->
+<section class="view" id="v-album">
+<style>
+.alb{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.ac{border:3px solid #111;border-radius:16px;padding:14px;min-height:170px;background:var(--yel);color:#111;position:relative;box-shadow:0 6px 0 #111}
+.ac .k{font:800 12px Archivo}.ac h3{font-size:18px;margin:.3em 0}.ac p{font-size:14px;margin:0}
+.ac.lk{background:var(--pan);color:var(--mut);border-color:var(--line);box-shadow:none;display:grid;place-items:center;text-align:center}
+.ac.lk b{font:800 44px "Archivo Black"}
+.achs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.ach{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px}
+.ach i{width:44px;height:44px;border-radius:50%;background:var(--line);flex:none;display:grid;place-items:center;font:800 18px "Archivo Black";font-style:normal;color:var(--bg)}
+.ach.got{border-color:var(--red)}.ach.got i{background:var(--red);color:#fff}
+.ach b{display:block}.ach span{font-size:14px;color:var(--mut)}
+</style>
+<div class="shead band y"><div class="wrap"><span class="mis">SAMMELALBUM</span><h1>Deine Akten-Karten</h1><p id="albsum"></p></div></div>
+<div class="band"><div class="wrap"><div class="alb" id="alb"></div></div></div>
+<div class="band p"><div class="wrap"><h2>Erfolge</h2><div class="achs" id="achs"></div></div></div>
 </section>
 
 <!-- ===== LEHRER ===== -->
@@ -420,354 +664,43 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 <style>#v-lehrer li{margin-bottom:8px}#v-lehrer .card{margin-bottom:16px}</style>
 <div class="band p"><div class="wrap" style="max-width:860px">
 <h1>Für Lehrkräfte</h1>
-<p>Der Parcours ist für 4 Lektionen à 50 Minuten gebaut. Schnelle Schüler arbeiten vor, langsame holen zu Hause oder in der nächsten Stunde nach. Der Fortschritt bleibt nur auf dem jeweiligen iPad. Abgabe: Die Schüler erstellen am Ende ein PDF und teilen es (Teams, AirDrop, Dateien) mit Ihnen.</p>
-<div class="card"><h3>Lektion 1 – Einstieg und Tracking</h3><ul><li><b>Einstiegs-Check (20 min):</b> Nach jeder Frage per Handzeichen abfragen, wer welche Antwort gewählt hat.</li><li><b>Station 1 (30 min):</b> Fingerabdruck-Codes mit dem Nachbarn vergleichen und besprechen. Partneraufgabe zu Standort-Freigaben.</li></ul></div>
-<div class="card"><h3>Lektion 2 – Social Media und Apps</h3><ul><li>Station 2: Algorithmus-Spiel zu zweit, Ergebnisse vergleichen. Partneraufgabe zu Social-Media-Posts.</li><li>Station 3 starten: Geschäftsmodell-Quiz, Währungs-Trick, Mystery-Truhe. Ergebnisse der Truhe in der Klasse vergleichen.</li></ul></div>
-<div class="card"><h3>Lektion 3 – Spiele, Wahrheit, Geld</h3><ul><li>Station 3 beenden (Partneraufgabe zum eigenen Lieblingsspiel).</li><li>Station 4: Detektiv-Spiel, dann Partneraufgabe zu einer echten Nachricht.</li><li>Station 5 beginnen.</li></ul></div>
-<div class="card"><h3>Lektion 4 – Politik, Prüfung, Abgabe</h3><ul><li>Station 5: Abstimmung per Handzeichen auswerten, dann Partneraufgabe und kurze Debatte.</li><li>Abschlussquiz (15 min, allein, ein Versuch).</li><li>Digital-Pakt, Reflexion, PDF abgeben.</li></ul></div>
-<div class="card"><h3>Bewertung</h3><p>Im PDF stehen: erledigte Aufgaben je Station, die Partnerantworten (mit Namen des Partners), die Punkte der Checks, das Ergebnis des Abschlussquiz sowie die offenen Antworten und die Reflexion.</p></div>
+<p>Der Parcours ist für 5–6 Lektionen à 50 Minuten gebaut. Schnelle Schüler arbeiten vor, langsame holen in der nächsten Stunde nach. Der Fortschritt bleibt nur auf dem jeweiligen iPad. Abgabe: Die Schüler erstellen am Ende ein PDF und teilen es (Teams, AirDrop, Dateien) mit Ihnen.</p>
+<div class="card"><h3>Lektion 1 – Einstieg</h3><ul><li>Agenten-Ausweis anlegen, Einstiegs-Check (20 min). Nach jeder Frage per Handzeichen abfragen, wer welche Antwort gewählt hat.</li><li>Mission 1 beginnen: Fingerabdruck, Cookie-Falle, Blitz-Auktion.</li></ul></div>
+<div class="card"><h3>Lektion 2 – Tracking</h3><ul><li>Mission 1 beenden: Werbefirma-Spiel, Werbeprofil, Partneraufgabe, Check. Zwischenrunde: Wer hat die Cookie-Falle am schnellsten gelöst?</li></ul></div>
+<div class="card"><h3>Lektion 3 – Social Media</h3><ul><li>Mission 2: Fake-Studio, Algorithmus, Spielautomat. Partneraufgabe zu Social-Media-Posts.</li></ul></div>
+<div class="card"><h3>Lektion 4 – Spiele und Apps</h3><ul><li>Mission 3: Geschäftsmodelle, Währungs-Trick, Mystery-Truhe, Trick-Jagd. Ergebnisse der Truhe in der Klasse vergleichen. Partneraufgabe zum eigenen Lieblingsspiel.</li></ul></div>
+<div class="card"><h3>Lektion 5 – Wahrheit und Geld</h3><ul><li>Mission 4: Swipe-Detektiv, Fall „Eilmeldung“, Partneraufgabe.</li><li>Mission 5: Rechner, Gesetze sortieren, Lobby-Simulator, Abstimmung, Partneraufgabe und kurze Debatte.</li></ul></div>
+<div class="card"><h3>Lektion 6 – Prüfung und Abgabe</h3><ul><li>Abschlussquiz (15 min, allein, ein Versuch).</li><li>Digital-Pakt, Reflexion, PDF abgeben. Sammelalbum und Ränge vergleichen.</li></ul></div>
+<div class="card"><h3>Bewertung</h3><p>Im PDF stehen: Rang, gesammelte Karten und Erfolge, erledigte Aufgaben je Mission, die Partnerantworten (mit Namen des Partners), die Punkte der Checks, das Ergebnis des Abschlussquiz sowie die offenen Antworten und die Reflexion.</p></div>
 <div class="card"><h3>Stand der Fakten</h3><p>Stand Mitte Dezember 2026. KIDS Act und Digital Fairness Act sind Kommissionsvorschläge, noch kein Gesetz.</p>
 <ul class="small">
 <li><a href="https://www.iccl.ie/news/iccl-report-on-the-scale-of-real-time-bidding-data-broadcasts-in-the-u-s-and-europe">ICCL: Real-Time-Bidding-Bericht (2022)</a></li>
 <li><a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx">Meta: Jahreszahlen 2025</a></li>
 <li><a href="https://ir.mtch.com/investor-relations/news-events/news-events/news-details/2026/Match-Group-Announces-Fourth-Quarter-and-Full-Year-Results">Match Group: Jahreszahlen 2025</a></li>
-<li><a href="https://www.fool.com/earnings/call-transcripts/2026/02/05/roblox-rblx-q4-2025-earnings-call-transcript/">Roblox: Q4 2025</a></li>
 <li><a href="https://www.ftc.gov/node/80648">FTC: Epic Games 245 Mio. $</a></li>
 <li><a href="https://www.euronews.com/2025/10/29/big-tech-spending-on-brussels-lobbying-hits-record-high-report-claims">Euronews: Tech-Lobbying 151 Mio. € (2025)</a></li>
 <li><a href="https://commission.europa.eu/news-and-media/news/eu-kids-act-helping-children-navigate-safer-online-world-2026-09-17_en">EU-Kommission: KIDS Act (Sept. 2026)</a></li>
 <li><a href="https://edri.org/our-work/the-kids-act-will-make-the-internet-less-safe/">EDRi: Kritik am KIDS Act</a></li>
 <li><a href="https://www.europarl.europa.eu/legislative-train/package-consumer-package/file-digital-fairness-act">EU-Parlament: Digital Fairness Act (Nov. 2026)</a></li>
-<li><a href="https://www.pinsentmasons.com/out-law/analysis/digital-fairness-act-proposal-puts-video-game-monetisation-models-in-focus">Digital Fairness Act und Spiele</a></li>
+<li><a href="https://www.gamedeveloper.com/business/european-union-proposes-digital-fairness-act-which-could-have-major-effects-on-game-development">Digital Fairness Act und Spiele</a></li>
 <li><a href="https://edri.org/our-work/the-digital-omnibus-a-step-back-from-the-brink-but-the-risks-remain/">EDRi: Digital Omnibus</a></li>
 <li><a href="https://www.lawsociety.ie/gazette/top-stories/2025/december/xs-120-million-fine-a-first-under-dsa/">Erste DSA-Strafe gegen X (Dez. 2025)</a></li>
 <li><a href="https://www.npr.org/2026/03/25/nx-s1-5746125/meta-youtube-social-media-trial-verdict">NPR: Urteil gegen Meta und Google (März 2026)</a></li>
 <li><a href="https://esafety.gov.au/newsroom/media-releases/early-insights-from-esafetys-comprehensive-evaluation-project">eSafety: Australiens Verbot, erste Daten</a></li>
 <li><a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308">MIT: Falschmeldungen verbreiten sich schneller (2018)</a></li>
+<li><a href="https://www.cnil.fr/en/cookies-cnil-fines-google-total-150-million-euros-and-facebook-60-million-euros-non-compliance">CNIL: Strafen gegen Google und Facebook wegen Cookie-Bannern (2022)</a></li>
 <li><a href="https://www.bee-secure.lu/de">BEE SECURE</a></li>
 </ul></div>
-<div class="card"><h3>Gerät zurücksetzen</h3><p>Löscht Name, Punkte und alle Antworten auf diesem iPad (z. B. für die nächste Klasse).</p><button class="btn alt" id="reset">Fortschritt löschen</button></div>
-<p><a href="#start">Zurück zum Parcours</a></p>
+<div class="card"><h3>Dieses iPad</h3><p>Alle Missionen sofort freischalten (z. B. wenn ein Schüler gefehlt hat):</p><button class="btn alt" id="unlockall">Alle Missionen freischalten</button>
+<p style="margin-top:18px">Name, Punkte und alle Antworten auf diesem iPad löschen (z. B. für die nächste Klasse):</p><button class="btn alt" id="reset">Fortschritt löschen</button></div>
+<p><a href="#start">Zurück zur Missionskarte</a></p>
 </div></div>
 </section>
 
 <style>footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));border-top:2px solid var(--ink);font-size:14px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}</style>
-<footer><div class="wrap"><a href="#lehrer">Für Lehrkräfte</a><span class="mut">Dein Fortschritt bleibt nur auf diesem Gerät.</span></div></footer>
+<footer><div class="wrap"><a href="#lehrer">Für Lehrkräfte</a><a href="#album">Sammelalbum</a><span class="mut">Dein Fortschritt bleibt nur auf diesem Gerät.</span></div></footer>
 
 <script src="jspdf.umd.min.js"></script>
-<script>
-{
-const K='datenakte-v2';
-let S={name:'',klasse:'',xp:0,tasks:{},ans:{},vote:null,pakt:[],partner:{},final:null,refl:''};
-try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const LV=[
- {id:'quiz',no:'Station 0',t:'Einstiegs-Check',d:'Was weißt du schon? 12 Fragen, 12 Geheimnisse.',tasks:['quiz'],b:'Akte geöffnet'},
- {id:'tracking',no:'Station 1',t:'Du bist gläsern',d:'Fingerabdruck, Blitz-Auktion und ein Werbeprofil. Mit Partneraufgabe.',tasks:['fp','auction','profile','p1','q1'],b:'Durchschaut'},
- {id:'social',no:'Station 2',t:'Die perfekte Welt',d:'Filter, Algorithmen und der Spielautomat in deiner Tasche. Mit Partneraufgabe.',tasks:['flip','algo','slot','p2','q2'],b:'Algorithmus-Hacker'},
- {id:'games',no:'Station 3',t:'Gratis? Von wegen!',d:'Spielwährungen, Lootboxen, Dating-Apps: wie Apps an dir verdienen. Mit Partneraufgabe.',tasks:['biz','shop','chest','p3','q3g'],b:'Trick-Entlarver'},
- {id:'fakes',no:'Station 4',t:'Wahr oder Fake?',d:'Werde Detektiv und lerne, Lügen zu entlarven. Mit Partneraufgabe.',tasks:['fake','p4','q3'],b:'Fake-Detektiv'},
- {id:'money',no:'Station 5',t:'Folge dem Geld',d:'Wer an dir verdient und was die Politik plant. Mit Partneraufgabe.',tasks:['calc','vote','p5','q4'],b:'Geldspur-Finder'},
- {id:'final',no:'Prüfung',t:'Abschlussquiz',d:'12 Fragen, 2 zum Schreiben. Nur ein Versuch.',tasks:['final'],b:'Geprüft'},
- {id:'abgabe',no:'Abgabe',t:'Pakt und PDF',d:'Dein Versprechen, dein Aha-Moment und dein PDF.',tasks:['pakt','refl'],b:'Daten-Profi'}
-];
-const MAX=1400;
-let tt;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function addXP(n){if(!n)return;S.xp+=n;save();hud();toast('+'+n+' XP')}
-function done(task,xp){if(S.tasks[task])return;S.tasks[task]=1;addXP(xp);
- LV.forEach(l=>{if(!S.tasks['L_'+l.id]&&l.tasks.every(k=>S.tasks[k])){S.tasks['L_'+l.id]=1;S.xp+=50;save();setTimeout(()=>toast('Abzeichen: '+l.b+' (+50 XP)'),2400)}});
- save();hud()}
-function hud(){$('#hxp').textContent=S.xp+' XP';$('#hbar').style.width=Math.min(100,S.xp/MAX*100)+'%';
- $('#hname').textContent=S.name?S.name+(S.klasse?' · '+S.klasse:''):'';
- $('#hlvl').textContent=LV.filter(l=>S.tasks['L_'+l.id]).length+'/'+LV.length}
-function hub(){const has=!!S.name;$('#hello').hidden=!has;$('#namebox').style.display=has?'none':'grid';
- if(has)$('#hello').textContent='Willkommen, '+S.name+'. Wähle deine nächste Station.';
- $('#levels').innerHTML=LV.map(l=>{const dn=S.tasks['L_'+l.id],k=l.tasks.filter(x=>S.tasks[x]).length;
-  return `<a class="card lv ${dn?'done':''}" href="#${l.id}"><span class="no">${l.no}</span><h3>${l.t}</h3><p>${l.d}</p><span class="st">${dn?'Erledigt ✓':k?`${k} von ${l.tasks.length} Aufgaben`:'Los geht’s →'}</span></a>`}).join('');
- $('#badges').innerHTML=LV.map(l=>`<span class="bdg ${S.tasks['L_'+l.id]?'got':''}">${l.b}</span>`).join('')}
-$('#nmok').onclick=()=>{const v=$('#nm').value.trim(),k=$('#kl').value.trim();if(v.length<3){$('#nm').focus();toast('Bitte Vor- und Nachname eingeben');return}if(!k){$('#kl').focus();toast('Bitte Klasse eingeben');return}
- S.name=v.slice(0,40);S.klasse=k.slice(0,10);save();hud();hub();location.hash='quiz'};
-
-/* ---------- Quiz engine (with feedback) ---------- */
-function quiz(el,qs,key,task,opt={}){
- S.ans[key]=S.ans[key]||{};const A=S.ans[key];
- let i=qs.findIndex((q,j)=>A[j]==null);if(i<0)i=qs.length;
- const draw=()=>{
-  if(i>=qs.length){const sc=qs.filter((q,j)=>A[j]===q.c).length;
-   el.innerHTML=`<div class="qend"><p class="small mut">Ergebnis</p><p class="big">${sc} / ${qs.length}</p>${opt.verdict?opt.verdict(sc):''}<div class="next"><button class="btn alt" data-r>Antworten ansehen</button>${opt.next===false?'':`<a class="btn" href="#${opt.next||'start'}">${opt.nextT||'Zur Übersicht'}</a>`}</div></div>`;
-   el.querySelector('[data-r]').onclick=()=>{i=0;draw()};done(task,opt.bonus||15);return}
-  const q=qs[i],a=A[i];
-  el.innerHTML=`<div class="qhead">Frage ${i+1} von ${qs.length}</div><div class="qbar"><i style="width:${i/qs.length*100}%"></i></div><h3>${q.q}</h3>
-  <div class="opts">${q.o.map((o,j)=>`<button class="opt ${a!=null?(j===q.c?'ok':j===a?'no':''):''}" data-j="${j}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>
-  ${a!=null?`<div class="reveal ${a===q.c?'r-ok':''}"><span class="k">${a===q.c?'Richtig!':'Nicht ganz.'} ${opt.label||''}</span>${q.r}</div><button class="btn" data-n>${i+1<qs.length?'Weiter':'Ergebnis'}</button>`:''}`;
-  el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;A[i]=j;save();if(j===q.c)addXP(10);draw()});
-  const n=el.querySelector('[data-n]');if(n)n.onclick=()=>{i++;draw();el.scrollIntoView({block:'start',behavior:'smooth'})};
- };draw()}
-
-/* ---------- Partner tasks ---------- */
-const PT={
- p1:{t:'Standort-Detektive',d:'Nehmt EIN iPad oder Handy von euch (oder das iPad deines Partners). Öffnet Einstellungen → Datenschutz &amp; Sicherheit → Ortungsdienste. Schaut die Liste zusammen an.',f:['Welche 3 Apps dürfen den Standort sehen? Brauchen sie ihn wirklich?','Was könnte eine Firma über euch herausfinden, wenn sie eine Woche lang euren Standort kennt?']},
- p2:{t:'Der perfekte Fake-Post',d:'Erfindet zusammen einen Post, der auf Instagram oder TikTok perfekt aussehen würde. Dann schreibt die ehrliche Wahrheit dahinter auf.',f:['Was sieht man auf dem Post? (Bild, Text, Hashtags)','Die Wahrheit dahinter: Was sieht man NICHT?']},
- p3:{t:'Trick-Jagd im Lieblingsspiel',d:'Nehmt das Lieblingsspiel oder die Lieblings-App von einem von euch. Sucht mindestens drei Tricks aus dieser Station.',f:['Welches Spiel oder welche App?','Welche Tricks habt ihr gefunden, und wie funktionieren sie? (mindestens 3)','Wie viel echtes Geld kostet das teuerste Angebot, das ihr findet?']},
- p4:{t:'Echte Nachricht prüfen',d:'Sucht eine aktuelle, überraschende Nachricht oder einen Post im Internet. Prüft sie mit den vier Detektiv-Fragen.',f:['Worum geht es und woher kommt die Nachricht?','Was habt ihr bei den vier Fragen herausgefunden? Echt, Fake oder unklar?']},
- p5:{t:'Pro und Contra',d:'Einer von euch ist für ein Social-Media-Verbot unter 15, der andere dagegen – egal, was ihr wirklich denkt. Sammelt die besten Argumente.',f:['Die zwei stärksten Argumente DAFÜR','Die zwei stärksten Argumente DAGEGEN','Und was denkt ihr wirklich?']}
-};
-function partner(id){const P=PT[id],el=$('#p-'+id);S.partner[id]=S.partner[id]||{who:'',a:[]};const D=S.partner[id];
- el.innerHTML=`<div class="partner"><span class="tag2">Partneraufgabe</span><h2>${P.t}</h2><p>${P.d}</p>
- <label for="${id}-w">Name deines Partners</label><input type="text" id="${id}-w" maxlength="40">
- ${P.f.map((f,j)=>`<label for="${id}-${j}">${f}</label><textarea id="${id}-${j}"></textarea>`).join('')}
- <p class="ok2" id="${id}-ok" ${S.tasks[id]?'':'hidden'}>Gespeichert und erledigt ✓</p><p class="small mut" id="${id}-h">Wird automatisch gespeichert. Jedes Feld braucht mindestens ein paar Wörter.</p></div>`;
- const w=$('#'+id+'-w');w.value=D.who;
- const chk=()=>{if(D.who.trim().length>=2&&P.f.every((f,j)=>(D.a[j]||'').trim().length>=15)){$('#'+id+'-ok').hidden=false;done(id,25)}};
- w.oninput=()=>{D.who=w.value;save();chk()};
- P.f.forEach((f,j)=>{const t=$('#'+id+'-'+j);t.value=D.a[j]||'';t.oninput=()=>{D.a[j]=t.value;save();chk()}});}
-
-/* ---------- Content ---------- */
-const QZ=[
-{q:'Wie oft werden die Daten eines Menschen in Europa im Schnitt pro Tag an Werbefirmen verschickt?',o:['Nie, wenn ich nichts unterschreibe','Etwa 5-mal','Etwa 40-mal','Etwa 376-mal'],c:3,r:'Bei jeder Seite mit Werbung läuft im Hintergrund eine Blitz-Auktion: Deine Infos (Gerät, Ort, Interessen) gehen an viele Firmen gleichzeitig. Bei Europäern im Schnitt 376-mal am Tag (ICCL, 2022).'},
-{q:'Instagram, TikTok und YouTube kosten nichts. Wie verdienen sie dann Geld?',o:['Durch Spenden','Sie verkaufen deine Aufmerksamkeit an Werbekunden','Der Staat bezahlt sie','Gar nicht, sie machen Verlust'],c:1,r:'Meta (Instagram, Facebook, WhatsApp) hat 2025 rund 201 Milliarden Dollar eingenommen – fast alles mit Werbung. Je länger du schaust, desto mehr Werbung siehst du. Deine Zeit ist ihr Produkt.'},
-{q:'Du surfst im Inkognito-Modus. Wer kann trotzdem sehen, welche Seiten du besuchst?',o:['Niemand','Nur meine Eltern','Die Webseiten selbst, das WLAN (z. B. die Schule) und der Internetanbieter','Nur Google'],c:2,r:'Inkognito löscht nur den Verlauf auf deinem eigenen Gerät. Für alle anderen bist du ganz normal sichtbar.'},
-{q:'Wenn du bei einer Webseite alle Cookies ablehnst, weiß sie nicht mehr, wer du bist.',o:['Stimmt','Stimmt nicht'],c:1,r:'Seiten können dich auch ohne Cookies wiedererkennen: an Bildschirmgröße, Sprache, Zeitzone, Gerät und vielem mehr. Das nennt man Fingerprinting. In Station 1 siehst du, was diese App gerade über dein iPad weiß.'},
-{q:'Ab welchem Alter darfst du in Luxemburg selbst zustimmen, dass eine App deine Daten verarbeitet?',o:['Ab 13','Ab 14','Ab 16','Ab 18'],c:2,r:'Luxemburg hat die Grenze bei 16 Jahren festgelegt. Darunter müssen eigentlich deine Eltern zustimmen. Viele Apps sagen trotzdem „ab 13“ – das kommt aus einem US-Gesetz. Kontrolliert wird es selten.'},
-{q:'Ein Spiel verkauft „Kristalle“ statt Euro. Warum?',o:['Weil es lustiger aussieht','Damit du nicht mehr merkst, wie viel echtes Geld du ausgibst','Weil Euro im Spiel verboten sind'],c:1,r:'Spielwährungen verschleiern den echten Preis. Dazu passen die Pakete nie genau zu den Preisen – es bleibt immer ein Rest, und du kaufst wieder. In Station 3 probierst du es aus.'},
-{q:'Eine Falschmeldung und eine wahre Meldung werden gleichzeitig gepostet. Welche verbreitet sich schneller?',o:['Die wahre','Die falsche','Beide gleich schnell'],c:1,r:'Forscher vom MIT fanden 2018 heraus: Falschmeldungen erreichen Menschen etwa sechsmal schneller. Lügen sind oft überraschender und machen wütender – und genau das teilen wir.'},
-{q:'Das perfekte Strandfoto einer Influencerin. Was steckt am wahrscheinlichsten dahinter?',o:['Ein spontaner Schnappschuss','Viele Versuche, perfektes Licht, Pose, Filter – und oft Geld vom Hotel','Ein ganz normaler Urlaubstag'],c:1,r:'Viele Fotos sind Arbeit und oft bezahlte Werbung. Bezahlte Posts müssen markiert sein („Werbung“, „Anzeige“) – oft steht das winzig klein da.'},
-{q:'Eine Dating-App hilft dir, die große Liebe zu finden. Wann verdient sie am meisten an dir?',o:['Wenn du schnell jemanden findest','Wenn du lange weitersuchst und für Extras bezahlst','Gar nicht, sie ist gratis'],c:1,r:'Wer jemanden findet, löscht die App. Darum verdienen Dating-Apps vor allem an Menschen, die weitersuchen – und für mehr Sichtbarkeit zahlen. Dasselbe Prinzip steckt in vielen Spielen.'},
-{q:'Hört dein Handy heimlich mit, damit du passende Werbung bekommst?',o:['Ja, ständig','Wohl kaum – und das brauchen die Firmen auch gar nicht','Nur nachts'],c:1,r:'Forscher haben kaum Hinweise auf heimliches Mithören gefunden. Das eigentlich Gruselige: Dein Verhalten (was du anschaust, wie lange, wann, wo) verrät so viel, dass es wirkt, als würde jemand zuhören.'},
-{q:'Wie viel musste die Fortnite-Firma in den USA an Spieler zurückzahlen, weil sie sie mit Tricks zu Käufen gebracht haben soll?',o:['Nichts','Etwa 2 Millionen Dollar','245 Millionen Dollar'],c:2,r:'Die US-Behörde FTC warf Epic Games „Dark Patterns“ vor: Design-Tricks, durch die Spieler – auch Kinder – Dinge kauften, die sie nicht wollten. 245 Millionen Dollar gingen zurück an die Spieler.'},
-{q:'Was hat die EU-Kommission im September 2026 für Kinder unter 13 vorgeschlagen?',o:['Gar nichts','Ein Verbot von Social Media','Ein Handy-Verbot','Social Media kostenpflichtig machen'],c:1,r:'Der „KIDS Act“: Unter 13 kein Social Media, mit 13 und 14 nur ein Eltern-Konto mit 1 Stunde pro Tag, ab 15 ein eigenes Konto. Aber: Das ist erst ein Vorschlag. Warum es so lange dauert, erfährst du in Station 5.'}
-];
-const verdict=s=>{const v=s<=4?['Ahnungslos im Netz – noch!','Viele Geheimnisse waren neu für dich. Gut so: Genau dafür ist dieser Parcours da.']:s<=8?['Halber Durchblick','Du weißt schon einiges. Aber ein paar Tricks der Firmen haben dich überrascht, oder?']:['Daten-Detektiv','Respekt! Du kennst dich aus. Jetzt geht es darum, was man dagegen tun kann.'];return `<h3>${v[0]}</h3><p>${v[1]}</p><p class="mut small">Zeig deine Punktzahl, wenn deine Lehrkraft fragt.</p>`};
-const Q1=[
-{q:'Was ist ein digitaler „Fingerabdruck“?',o:['Ein Foto deines Fingers','Viele kleine Geräte-Infos zusammen, die dich wiedererkennbar machen','Dein Passwort'],c:1,r:'Bildschirm, Sprache, Zeitzone, Gerät … einzeln harmlos, zusammen fast so eindeutig wie ein Name.'},
-{q:'Was passiert bei der Blitz-Auktion mit den Firmen, die verlieren?',o:['Sie vergessen alles sofort','Sie haben deine Daten trotzdem bekommen','Sie müssen Strafe zahlen'],c:1,r:'Alle Bieter sehen deine Infos, nicht nur der Gewinner. Manche bieten nur mit, um Daten zu sammeln.'},
-{q:'Welche iPad-Einstellung schützt dich am meisten vor App-Tracking?',o:['Helligkeit runter','„Apps erlauben, Tracking anzufordern“ ausschalten','Lautstärke aus'],c:1,r:'Zu finden unter Einstellungen → Datenschutz & Sicherheit → Tracking.'}];
-const Q2=[
-{q:'Was will der Algorithmus einer App vor allem?',o:['Dass du glücklich bist','Dass du möglichst lange bleibst','Dass du deine Hausaufgaben machst'],c:1,r:'Mehr Zeit = mehr Werbung = mehr Geld. Ob es dir dabei gut geht, ist für die Rechnung egal.'},
-{q:'Warum fühlt sich „Neu laden“ wie ein Spielautomat an?',o:['Weil man nie weiß, ob gleich etwas Tolles kommt','Weil es Geld kostet','Weil es bunt ist'],c:0,r:'Unvorhersehbare Belohnungen machen am stärksten süchtig – bei Spielautomaten wie bei Feeds.'},
-{q:'Woran erkennst du bezahlte Werbung bei Influencern?',o:['Gar nicht','Am Hinweis „Werbung“, „Anzeige“ oder „bezahlte Partnerschaft“','An vielen Likes'],c:1,r:'Der Hinweis ist Pflicht. Fehlt er, obwohl es nach Werbung aussieht, darfst du misstrauisch sein.'}];
-const BM=['Werbung','Verkauf von Spielwährung und Items','Abos und bezahlte Extras'];
-const BIZ=[
-{q:'TikTok',o:BM,c:0,r:'Vor allem Werbung. Dazu kommen „Coins“, mit denen Zuschauer Live-Streamern Geschenke kaufen – TikTok behält einen Teil.'},
-{q:'Instagram',o:BM,c:0,r:'Fast nur Werbung. Jede vierte, fünfte Kachel im Feed oder in den Stories ist eine Anzeige.'},
-{q:'Roblox',o:BM,c:1,r:'Robux! Das Spiel ist gratis, aber Avatare, Items und Vorteile kosten Robux – und Robux kosten echtes Geld.'},
-{q:'Fortnite',o:BM,c:1,r:'V-Bucks für Skins, Tänze und den Battle Pass. Das Spiel selbst kostet nichts.'},
-{q:'YouTube',o:BM,c:0,r:'Vor allem Werbung vor und in Videos. Wer keine Werbung will, kann ein Premium-Abo kaufen – auch so verdient YouTube.'},
-{q:'Brawl Stars',o:BM,c:1,r:'Edelsteine (Gems), Brawl Pass und Angebote mit Countdown. Ein typisches „Free-to-play“-Spiel.'},
-{q:'Snapchat',o:BM,c:0,r:'Vor allem Werbung zwischen Stories. Dazu ein Abo („Snapchat+“) mit Extras. Und Streaks, damit du jeden Tag wiederkommst.'},
-{q:'Tinder (ab 18)',o:BM,c:2,r:'Abos und Extras: mehr Likes, sehen, wer dich mag, „Boosts“ für mehr Sichtbarkeit.'}];
-const Q3G=[
-{q:'Warum gibt es Spielwährungen wie Robux, V-Bucks oder Gems?',o:['Damit man den echten Preis schlechter spürt','Weil es Gesetz ist','Damit Spiele billiger werden'],c:0,r:'Zahlen in Fantasie-Geld fühlen sich nicht wie echtes Geld an. Und die Pakete lassen immer einen Rest übrig.'},
-{q:'Was ist eine Lootbox?',o:['Eine Schatzkarte','Eine bezahlte Überraschungsbox mit zufälligem Inhalt','Ein Geschenk vom Spiel'],c:1,r:'Du zahlst für eine Chance – wie beim Glücksspiel. Die EU will bezahlte Lootboxen für Minderjährige verbieten.'},
-{q:'Warum lässt eine Dating-App nur wenige Gratis-Likes zu?',o:['Aus Sicherheitsgründen','Damit du für mehr bezahlst','Weil der Server voll ist'],c:1,r:'Erst begrenzen, dann gegen Geld erlauben. Dasselbe machen Spiele mit „Energie“ oder Leben.'}];
-const QF=[
-{q:'„Ein Oktopus hat drei Herzen.“ – gepostet von einem Naturkunde-Museum',o:['Echt','Fake','Erst prüfen'],c:0,r:'Stimmt wirklich. Klingt verrückt, aber die Quelle ist seriös und andere Seiten bestätigen es. Nicht alles Überraschende ist gelogen.'},
-{q:'„BREAKING!!! Ab Montag sind Hausaufgaben in ganz Luxemburg VERBOTEN! Teile das, bevor es gelöscht wird!!!“',o:['Echt','Fake','Erst prüfen'],c:1,r:'Keine Quelle, viele Ausrufezeichen, Zeitdruck. Eine echte Regel stünde auf den Seiten des Bildungsministeriums.'},
-{q:'Foto: Ein Hai schwimmt auf einer überfluteten Autobahn. „Unglaublich, was der Sturm angerichtet hat!“',o:['Echt','Fake','Erst prüfen'],c:1,r:'Dieses Bild taucht seit Jahren nach fast jedem großen Sturm wieder auf. Eine Rückwärts-Bildersuche zeigt das sofort.'},
-{q:'„Gib hier deinen Benutzernamen und dein Passwort ein und bekomme 10.000 gratis V-Bucks!“',o:['Echt','Fake','Erst prüfen'],c:1,r:'Betrug. Niemand verschenkt Spielwährung gegen dein Passwort. Damit wird dein Account gestohlen.'},
-{q:'Video: Ein bekannter Politiker sagt: „Morgen fällt in ganz Europa die Schule aus.“ Die Lippen bewegen sich ein bisschen komisch.',o:['Echt','Fake','Erst prüfen'],c:2,r:'Könnte ein Deepfake sein – ein mit KI gefälschtes Video. Richtig ist: erst prüfen. Haben echte Nachrichtenseiten darüber berichtet? Wenn nicht, ist es sehr wahrscheinlich falsch.'},
-{q:'„Der Eiffelturm ist im Sommer etwa 15 cm höher als im Winter.“ – gepostet von einer Wissenschafts-Seite',o:['Echt','Fake','Erst prüfen'],c:0,r:'Stimmt! Metall dehnt sich bei Wärme aus. Mehrere seriöse Quellen bestätigen es.'},
-{q:'„Neue Studie: Wer täglich 5 Stunden zockt, wird schlauer als alle anderen!“ – Quelle: gamer-news-24.xyz',o:['Echt','Fake','Erst prüfen'],c:2,r:'Welche Studie? Von wem? Die Seite ist unbekannt und sagt dir genau das, was du hören willst. Erst prüfen – meistens ist so eine Meldung stark übertrieben.'},
-{q:'Ein Account mit blauem Häkchen postet eine Schock-Nachricht. Kann man ihm deshalb vertrauen?',o:['Ja, Häkchen heißt geprüft','Nein, nicht automatisch'],c:1,r:'Bei X konnte man das Häkchen einfach kaufen. Genau dafür hat die EU X im Dezember 2025 eine Strafe von 120 Mio. € auferlegt.'}];
-const Q3=[
-{q:'Ein Post macht dich sofort richtig wütend. Was tust du zuerst?',o:['Sofort teilen','Stopp – erst prüfen, wer das sagt','Einen wütenden Kommentar schreiben'],c:1,r:'Starke Gefühle sind das Warnsignal Nummer eins.'},
-{q:'Was bedeutet „seitlich lesen“?',o:['Das iPad schräg halten','Einen neuen Tab öffnen und nachschauen, was andere über die Quelle sagen','Nur die Überschrift lesen'],c:1,r:'So arbeiten echte Faktenchecker: Sie verlassen die Seite und prüfen von außen.'},
-{q:'Warum verbreiten sich Falschmeldungen schneller als wahre?',o:['Sie sind überraschender und lösen starke Gefühle aus','Sie sind kürzer','Weil sie öfter stimmen'],c:0,r:'Das ergab die MIT-Studie von 2018: Menschen teilen das Neue und Aufregende lieber.'}];
-const Q4=[
-{q:'Womit verdient Instagram den Großteil seines Geldes?',o:['Mit Abos','Mit Werbung','Mit Spenden'],c:1,r:'Fast der ganze Umsatz von Meta kommt aus Werbung.'},
-{q:'Was ist Lobbyismus?',o:['Wenn Firmen oder Gruppen versuchen, Politiker zu beeinflussen','Ein Spiel in der Hotel-Lobby','Eine Wahl'],c:0,r:'Lobbyismus ist erlaubt – auch Umwelt- oder Kinderschutzgruppen machen das. Problematisch wird es, wenn wenige sehr reiche Firmen viel mehr Einfluss kaufen können als alle anderen.'},
-{q:'Ist der KIDS Act (kein Social Media unter 13) schon Gesetz?',o:['Ja, seit 2026','Nein, es ist ein Vorschlag – Parlament und Mitgliedstaaten müssen noch zustimmen'],c:1,r:'Bis daraus ein Gesetz wird, kann es noch lange dauern, und der Text kann sich noch stark ändern.'}];
-const FQ=[
-{q:'Was passiert bei einer Echtzeit-Werbeauktion?',o:['Deine Daten gehen in Sekundenbruchteilen an viele Firmen, die um deine Aufmerksamkeit bieten','Du ersteigerst Werbung','Nur eine Firma sieht deine Daten']},
-{q:'Was macht der Inkognito-Modus wirklich?',o:['Er macht dich im Internet unsichtbar','Er löscht nur den Verlauf auf deinem eigenen Gerät','Er blockiert alle Werbung']},
-{q:'Was ist Fingerprinting?',o:['Entsperren mit dem Finger','Wiedererkennen deines Geräts an vielen kleinen Merkmalen – auch ohne Cookies','Ein Virus']},
-{q:'Womit verdienen Instagram und TikTok das meiste Geld?',o:['Mit Werbung','Mit Abos','Mit Spenden']},
-{q:'Was ist das wichtigste Ziel eines Feed-Algorithmus?',o:['Dass du möglichst lange in der App bleibst','Dass du gute Laune hast','Dass du nur Wahres siehst']},
-{q:'Warum benutzen Spiele eigene Währungen wie Robux oder V-Bucks?',o:['Weil sie günstiger sind','Damit du den echten Preis schlechter spürst','Weil Banken das verlangen']},
-{q:'Was ist eine Lootbox?',o:['Eine Kiste mit festem Inhalt','Eine bezahlte Überraschungsbox mit zufälligem Inhalt – ähnlich wie Glücksspiel','Ein Gratis-Geschenk']},
-{q:'Warum verdient eine Dating-App mehr, wenn du lange suchst?',o:['Wer jemanden findet, löscht die App und zahlt nicht mehr','Weil Suchen mehr Strom braucht','Das stimmt nicht']},
-{q:'Ein Post macht dich sofort wütend. Was ist der beste erste Schritt?',o:['Sofort teilen, damit alle es wissen','Stopp – prüfen, wer das sagt und was andere dazu sagen','Den Autor beleidigen']},
-{q:'Was schlägt der Digital Fairness Act für Kinder in Spielen vor?',o:['Spiele ganz verbieten','Bezahlte Lootboxen und Pay-to-win für Minderjährige verbieten','Spiele billiger machen']},
-{q:'Was ist Lobbyismus?',o:['Wenn Firmen oder Gruppen versuchen, Politiker zu beeinflussen','Eine Wahl im Parlament','Eine Werbekampagne für Hotels']},
-{q:'Welche Einstellung schützt dich auf dem iPad vor App-Tracking?',o:['„Apps erlauben, Tracking anzufordern“ ausschalten','Den Bildschirm dunkler machen','Bluetooth einschalten']}];
-const FKEY=[0,1,1,0,0,1,1,0,1,1,0,0];
-const FOPEN=['Nenne eine App oder ein Spiel, das du benutzt. Wie genau verdient es Geld mit dir?','Was machst du ab jetzt anders im Internet – und warum?'];
-
-/* ---------- Station 1 ---------- */
-let fpInit=false;
-function initFP(){if(fpInit)return;fpInit=true;
- const n=navigator,ua=n.userAgent,tp=n.maxTouchPoints||0;
- const dev=/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android-Gerät':/Windows/.test(ua)?'Windows-Computer':/Macintosh/.test(ua)?'Mac':/CrOS/.test(ua)?'Chromebook':/Linux/.test(ua)?'Linux-Computer':'unbekannt';
- const br=/Edg/.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'anderer';
- let tz='?';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
- const rows=[['Gerät',dev],['Browser',br],['Bildschirm',screen.width+' × '+screen.height+' Pixel'],['Pixel-Schärfe',devicePixelRatio+'-fach'],['Fenstergröße',innerWidth+' × '+innerHeight],['Sprachen',(n.languages||[n.language]).join(', ')],['Zeitzone',tz],['Deine Uhrzeit',new Date().toLocaleTimeString('de-LU',{hour:'2-digit',minute:'2-digit'})],['Touchscreen',tp?'ja, bis '+tp+' Finger':'nein'],['Dunkelmodus',matchMedia('(prefers-color-scheme: dark)').matches?'an':'aus'],['Prozessor-Kerne',n.hardwareConcurrency||'versteckt'],['Arbeitsspeicher',n.deviceMemory?'ca. '+n.deviceMemory+' GB':'versteckt (gut so!)'],['Cookies erlaubt',n.cookieEnabled?'ja':'nein'],['Als App installiert',matchMedia('(display-mode: standalone)').matches||n.standalone?'ja':'nein']];
- const paint=()=>{const g=$('#fp');g.textContent='';rows.forEach(r=>{const a=document.createElement('div'),b=document.createElement('div');a.textContent=r[0];b.textContent=r[1];g.append(a,b)});
-  let h=2166136261;const s=rows.filter(r=>r[0]!=='Deine Uhrzeit').map(r=>r[1]).join('|');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
-  $('#fpcode').textContent=(h>>>0).toString(16).toUpperCase().padStart(8,'0').replace(/(.{4})/,'$1-')};
- paint();
- try{if(n.getBattery)n.getBattery().then(b=>{rows.splice(9,0,['Akku',Math.round(b.level*100)+' %'+(b.charging?', lädt':'')]);paint()}).catch(()=>{})}catch(e){}}
-$('#fpdone').onclick=()=>done('fp',15);
-const AUC=[['0 ms','Du öffnest eine Nachrichtenseite.'],['5 ms','Die Seite schickt eine Anfrage an eine Werbebörse: „iPad, Luxemburg, Deutsch, vermutlich 11–14 Jahre, mag Gaming und Sneaker, war gestern um 23:40 noch online.“'],['10 ms','Die Werbebörse leitet das an Dutzende Firmen weiter.'],['30 ms','Gebot: Sneaker-Shop „Kickz“ bietet 0,4 Cent.'],['45 ms','Gebot: Spielefirma „PixelForge“ bietet 0,9 Cent – „Kinder spät abends kaufen eher Skins“.'],['60 ms','Gebot: Snackmarke „Krunch“ bietet 0,3 Cent.'],['70 ms','Gebot: Datenhändler „ProfilPlus“ bietet 0,01 Cent. Er will gar nicht gewinnen – nur deine Daten mitnehmen.'],['95 ms','PixelForge gewinnt. Die Werbung für einen Skin erscheint.'],['100 ms','Du siehst die Seite. Du hast nichts gemerkt. Alle Bieter haben jetzt deine Infos.']];
-$('#aucgo').onclick=e=>{const b=e.target;b.disabled=true;const ul=$('#auc');ul.textContent='';$('#aucend').hidden=true;
- AUC.forEach((a,i)=>setTimeout(()=>{const li=document.createElement('li');li.innerHTML='<b class="ms"></b><span></span>';li.firstChild.textContent=a[0];li.lastChild.textContent=a[1];ul.append(li);
-  if(i===AUC.length-1){$('#aucend').hidden=false;b.disabled=false;b.textContent='Nochmal';done('auction',15)}},i*900))};
-const ACT=[['Um 1 Uhr nachts noch TikTok geschaut','Schläft wenig, ist abends allein am Handy','Werbung spät abends: müde Menschen kaufen impulsiver.'],['Nach „Pickel schnell loswerden“ gesucht','Unsicher wegen ihres Aussehens','Ziel für Beauty- und Filter-Werbung.'],['Sechs traurige Songs hintereinander gehört','Stimmung vermutlich traurig','Werbung, die „Trost“ verspricht – Süßes, Shopping, Spiele.'],['Einen Fortnite-Skin angeschaut, aber nicht gekauft','Will etwas haben, zögert noch','Später kommt ein „Nur heute -50 %“-Angebot.'],['Handy-Standort jeden Morgen um 7:45 am selben Gebäude','Schule und ungefährer Wohnort bekannt','Werbung für Läden in der Nähe; Profil wird mit Ort verknüpft.'],['Geburtstagsgeschenk für Mama gesucht','Geburtstag der Mutter bald, Familie verknüpft','Auch Mama bekommt jetzt passende Werbung.'],['Selfie mit Freundin gepostet, Ort markiert','Freundeskreis und Lieblingsorte','Profile von Freunden werden miteinander verbunden.']];
-const sel=new Set();
-$('#acts').innerHTML=ACT.map((a,i)=>`<button class="act" data-a="${i}">${a[0]}</button>`).join('');
-$('#acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.a;if(sel.has(i))return;sel.add(i);b.classList.add('on');
- const p=$('#prof');if(sel.size===1)p.textContent='';const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=ACT[i][1];d.lastChild.textContent='→ '+ACT[i][2];p.prepend(d);
- if(sel.size>=5){$('#profend').hidden=false;done('profile',15)}};
-
-/* ---------- Station 2 ---------- */
-const FL=[['Das perfekte Frühstück','#healthy #morning','40 Fotos, der Kaffee ist kalt geworden. Gegessen hat sie danach einen Toast.'],['Traumurlaub am Meer','#blessed #travel','Das Hotel hat bezahlt. „Anzeige“ steht ganz klein unter dem Text.'],['Sixpack nach dem Training','#fitness #nofilter','Licht von oben, Bauch angespannt, morgens vor dem Essen. Zehn Sekunden später sieht es anders aus. Und „nofilter“ stimmt auch nicht.'],['Mein aufgeräumtes Zimmer','#aesthetic #roomtour','Nur diese eine Ecke ist aufgeräumt. Der Rest liegt auf dem Bett.'],['10.000 Likes in einer Stunde','#viral','Likes und Follower kann man kaufen. Hunderte davon sind Bot-Accounts.'],['Immer glücklich','#goodvibesonly','Niemand postet den langweiligen Dienstag, den Streit oder die schlechte Note.']];
-$('#flips').innerHTML=FL.map((f,i)=>`<button class="flip" data-f="${i}" aria-label="Karte umdrehen: ${f[0]}"><div class="in"><div class="f"><b>${f[0]}</b><span>${f[1]}</span></div><div class="b">${f[2]}</div></div></button>`).join('');
-const fl=new Set();$('#flips').onclick=e=>{const b=e.target.closest('.flip');if(!b)return;b.classList.toggle('on');fl.add(b.dataset.f);if(fl.size===FL.length)done('flip',10)};
-const CAT=[{k:'Tiere',c:'#f08c00',p:['Katze erschrickt vor Gurke','Hund fängt Frisbee im Flug','Baby-Ziege macht Luftsprünge']},{k:'Gaming',c:'#7048e8',p:['Unmöglicher Trickshot','Neues Update geleakt!','Speedrun-Weltrekord']},{k:'Fußball',c:'#2b8a3e',p:['Tor aus 40 Metern','Fail des Jahres','Training mit Profis']},{k:'Mode',c:'#d6336c',p:['5 Outfits für die Schule','Diese Sneaker will jeder','Haul: alles neu gekauft']},{k:'Witze',c:'#1971c2',p:['Wenn Mama „Gleich!“ sagt','Lehrer vs. Schüler','POV: Montagmorgen']},{k:'Musik',c:'#495057',p:['Neuer Song – sofort Ohrwurm','Cover in der U-Bahn','Wer singt das? Rate mal']}];
-let W=CAT.map(()=>1),cur=0,seen=0;const ROUNDS=12;
-const pick=()=>{const t=W.reduce((a,b)=>a+b);let r=Math.random()*t;for(let i=0;i<W.length;i++){if((r-=W[i])<0)return i}return 0};
-function bars(){const t=W.reduce((a,b)=>a+b);$('#wbars').innerHTML=CAT.map((c,i)=>`<div class="wbar"><b>${c.k}</b><span><i style="width:${W[i]/t*100}%;background:${c.c}"></i></span><span>${Math.round(W[i]/t*100)} %</span></div>`).join('')}
-function nextPost(){cur=pick();const c=CAT[cur],el=$('#post');el.style.background=c.c;el.innerHTML='<small></small><span></span>';el.firstChild.textContent=c.k;el.lastChild.textContent=c.p[Math.floor(Math.random()*c.p.length)];$('#pcount').textContent='Post '+(seen+1)+' von '+ROUNDS}
-function feed(like){W[cur]*=like?2.3:.6;seen++;bars();
- if(seen>=ROUNDS){const t=W.reduce((a,b)=>a+b),m=W.indexOf(Math.max(...W)),pc=Math.round(W[m]/t*100);
-  const e=$('#algoend');e.hidden=false;e.innerHTML='<h3></h3><p>Nach nur 12 Posts besteht dein Feed fast nur noch aus einer Sache. Bei echten Apps reicht oft, <b>wie lange</b> du hinschaust – du musst nichts liken. Bei lustigen Tieren ist das harmlos. Bei Videos, die traurig, wütend oder unsicher machen, zieht dich derselbe Mechanismus immer tiefer hinein.</p><button class="btn alt" id="algoreset">Nochmal mit neuem Feed</button>';
-  e.querySelector('h3').textContent=pc+' % '+CAT[m].k;$('#algoreset').onclick=()=>{W=CAT.map(()=>1);seen=0;e.hidden=true;bars();nextPost()};
-  $('#pcount').textContent='Fertig!';done('algo',15);return}
- nextPost()}
-$('#watch').onclick=()=>{if(seen<ROUNDS)feed(true)};$('#swipe').onclick=()=>{if(seen<ROUNDS)feed(false)};bars();nextPost();
-const SL=['Nichts Neues','Nichts Neues','1 Like','Werbung','Nichts Neues','37 Likes!','Nichts Neues','Werbung','Nachricht von deiner besten Freundin!','Nichts Neues','Jemand hat dich erwähnt!','2 Likes'];
-let pulls=0;$('#pull').onclick=()=>{pulls++;const s=$('#slot');s.textContent='…';setTimeout(()=>{s.textContent=SL[Math.floor(Math.random()*SL.length)]},350);$('#pulls').textContent=pulls+'× gezogen';if(pulls===6)done('slot',10)};
-
-/* ---------- Station 3 ---------- */
-const PACKS=[[500,4.99,''],[1100,9.99,'+10 % Bonus!'],[2800,24.99,'Bester Wert!']];
-let wal=0,eur=0,bought=[];
-const eu=x=>x.toFixed(2).replace('.',',')+' €';
-function shop(){$('#packs').innerHTML=PACKS.map((p,i)=>`<button class="pack" data-p="${i}"><span>${p[0].toLocaleString('de-DE')} Kristalle ${p[2]?`<span class="bonus">${p[2]}</span>`:''}</span><span>${eu(p[1])}</span></button>`).join('');
- $('#wallet').textContent='Du hast: '+wal.toLocaleString('de-DE')+' Kristalle · bezahlt: '+eu(eur);$('#buyskin').disabled=wal<1350}
-$('#packs').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PACKS[+b.dataset.p];wal+=p[0];eur+=p[1];bought.push(p[0]);shop()};
-$('#buyskin').onclick=()=>{const rest=wal-1350,paid=eur;wal=rest;shop();const e=$('#shopend');e.hidden=false;
- e.innerHTML='<h3></h3><p></p><p>Siehst du den Trick? Den Skin kann man <b>nie genau</b> bezahlen. Es bleibt immer ein Rest, der für nichts reicht – damit du bald <b>wieder</b> Kristalle kaufst. Und weil du „Kristalle“ ausgibst statt Euro, fühlt es sich billiger an. Die EU will, dass Spiele künftig immer den echten Euro-Preis zeigen.</p>';
- e.querySelector('h3').textContent='Skin gekauft – für '+eu(paid);e.querySelector('p').textContent='Übrig: '+rest.toLocaleString('de-DE')+' Kristalle. Der Skin selbst „kostet“ 1.350 Kristalle, du hast aber '+eu(paid)+' bezahlt.';done('shop',15)};
-$('#shopreset').onclick=()=>{wal=0;eur=0;bought=[];$('#shopend').hidden=true;shop()};shop();
-const ODDS=[['Gewöhnlich',79,'#6c757d','Ein graues Schwert'],['Selten',15,'#1971c2','Ein blauer Helm'],['Episch',5,'#7048e8','Ein lila Umhang'],['Legendär',1,'#f08c00','DER LEGENDÄRE DRACHE!']];
-$('#oddsbox').innerHTML='<p class="small" style="margin:0 0 4px"><b>Die Chancen</b> (stehen oft gut versteckt im Kleingedruckten)</p>'+ODDS.map(o=>`<div class="odds"><b>${o[0]}</b><span><i style="width:${o[1]}%;background:${o[2]}"></i></span><span>${o[1]} %</span></div>`).join('');
-let opened=0,got=false;
-$('#open').onclick=()=>{if(got){opened=0;got=false;$('#open').textContent='Truhe öffnen'}
- opened++;let r=Math.random()*100,k=0;for(;k<ODDS.length;k++){if((r-=ODDS[k][1])<0)break}if(k>=ODDS.length)k=0;
- if(opened>=150)k=3;
- const o=ODDS[k],c=$('#chest');c.style.background=o[2];
- const near=k<3&&Math.random()<.25;c.innerHTML='<span></span><small></small>';c.firstChild.textContent=o[3];c.lastChild.textContent=near?'So knapp! Fast legendär!':o[0];
- const cost=opened*1.5;$('#opened').textContent=opened+' Truhen · ca. '+eu(cost);
- if(opened>=10)done('chest',15);
- if(k===3){got=true;$('#open').textContent='Nochmal von vorn';toast('Drache nach '+opened+' Truhen – ca. '+eu(cost))}};
-
-/* ---------- Station 5 ---------- */
-const calc=()=>{const m=+$('#mins').value;$('#minsv').textContent=m+' Minuten'+(m>=60?' ('+(m/60).toFixed(m%60?1:0).replace('.',',')+' Std.)':'');
- const h=m*365/60;$('#cdays').textContent=Math.round(h).toLocaleString('de-DE')+' Stunden = '+Math.round(h/24)+' ganze Tage';$('#cads').textContent=(m*365).toLocaleString('de-DE')};
-$('#mins').oninput=()=>{calc();S.mins=+$('#mins').value;save();done('calc',10)};if(S.mins!=null)$('#mins').value=S.mins;calc();
-const VT={ja:'Du bist dafür.',nein:'Du bist dagegen.',weiss:'Du bist noch unentschieden – das ist eine ehrliche Antwort.'};
-function showVote(){if(!S.vote)return;const p=$('#voted');p.hidden=false;p.textContent=VT[S.vote]+' Überlege dir einen Grund, den du gleich in der Klasse sagen kannst.';
- document.querySelectorAll('#vote [data-v]').forEach(b=>b.classList.toggle('alt',b.dataset.v!==S.vote))}
-$('#vote').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.vote=b.dataset.v;save();showVote();done('vote',10)};showVote();
-
-/* ---------- Final quiz (no feedback, one try) ---------- */
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function finalQuiz(){const el=$('#final');
- if(S.final&&S.final.done){const sc=S.final.score;el.innerHTML=`<div class="card"><h2>Abgegeben ✓</h2><p>Du hast das Abschlussquiz am ${esc(S.final.when)} beendet. Dein Ergebnis steht in deinem PDF.</p><a class="btn" href="#abgabe">Zur Abgabe</a></div>`;return}
- if(!S.final){S.final={order:shuffle(FQ.map((q,i)=>i)),opt:FQ.map(q=>shuffle(q.o.map((o,i)=>i))),ans:{},open:['',''],step:0};save()}
- const F=S.final;
- const draw=()=>{const n=FQ.length;
-  if(F.step<n){const qi=F.order[F.step],q=FQ[qi],a=F.ans[qi];
-   el.innerHTML=`<div class="qhead">Frage ${F.step+1} von ${n+2}</div><div class="qbar"><i style="width:${F.step/(n+2)*100}%"></i></div><h3>${q.q}</h3><div class="opts">${F.opt[qi].map(oi=>`<button class="opt ${a===oi?'sel':''}" data-o="${oi}">${q.o[oi]}</button>`).join('')}</div>
-   <div class="next">${F.step>0?'<button class="btn alt" data-b>Zurück</button>':''}<button class="btn" data-n ${a==null?'disabled':''}>Weiter</button></div>`;
-   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{F.ans[qi]=+b.dataset.o;save();draw()});
-  }else if(F.step<n+2){const k=F.step-n;
-   el.innerHTML=`<div class="qhead">Frage ${F.step+1} von ${n+2} · zum Schreiben</div><div class="qbar"><i style="width:${F.step/(n+2)*100}%"></i></div><h3>${FOPEN[k]}</h3><textarea id="fo" placeholder="Mindestens zwei Sätze …"></textarea>
-   <div class="next"><button class="btn alt" data-b>Zurück</button><button class="btn" data-n>${k===1?'Fertig – prüfen':'Weiter'}</button></div>`;
-   const t=$('#fo');t.value=F.open[k]||'';t.oninput=()=>{F.open[k]=t.value;save()};
-  }else{const miss=FQ.filter((q,i)=>F.ans[i]==null).length;
-   el.innerHTML=`<div class="card"><h2>Bereit zum Abgeben?</h2><p>${miss?`<b style="color:var(--red)">${miss} Frage(n) sind noch offen.</b> `:''}Nach dem Abgeben kannst du nichts mehr ändern.</p><div class="next"><button class="btn alt" data-b>Zurück</button><button class="btn" id="fsub">Endgültig abgeben</button></div></div>`;
-   $('#fsub').onclick=()=>{F.score=FQ.filter((q,i)=>F.ans[i]===FKEY[i]).length;F.done=true;const d=new Date();F.when=d.toLocaleDateString('de-LU')+' '+d.toLocaleTimeString('de-LU',{hour:'2-digit',minute:'2-digit'});save();done('final',40);finalQuiz()}}
-  const b=el.querySelector('[data-b]');if(b)b.onclick=()=>{F.step--;save();draw()};
-  const nx=el.querySelector('[data-n]');if(nx)nx.onclick=()=>{F.step++;save();draw();el.scrollIntoView({block:'start',behavior:'smooth'})};
- };draw()}
-
-/* ---------- Abgabe ---------- */
-const PK=['Ich schalte App-Tracking auf meinem Gerät aus.','Ich tippe bei Cookie-Fenstern auf „Ablehnen“ statt „Alle akzeptieren“.','Ich prüfe, welche Apps meinen Standort kennen.','Ich rechne Spielwährung in Euro um, bevor ich etwas kaufe.','Ich kaufe keine Lootboxen.','Ich teile nichts, was mich wütend macht, bevor ich es geprüft habe.','Ich entfolge Accounts, bei denen ich mich schlechter fühle.','Ich schaue einmal pro Woche auf meine Bildschirmzeit.','Ich erkläre jemandem aus meiner Familie, was eine Werbe-Auktion ist.','Ich gebe nie mein Passwort für „Gratis“-Angebote ein.'];
-$('#pakt').innerHTML=PK.map((p,i)=>`<label class="pk"><input type="checkbox" data-k="${i}" ${S.pakt.includes(i)?'checked':''}><span>${p}</span></label>`).join('');
-$('#pakt').onchange=e=>{const i=+e.target.dataset.k;S.pakt=S.pakt.filter(x=>x!==i);if(e.target.checked)S.pakt.push(i);save();if(S.pakt.length>=3)done('pakt',20);status()};
-$('#refl').value=S.refl||'';$('#refl').oninput=e=>{S.refl=e.target.value;save();if(S.refl.trim().length>=40)done('refl',20);status()};
-function status(){$('#chk').innerHTML=LV.map(l=>{const k=l.tasks.filter(x=>S.tasks[x]).length;return `<li><span>${l.no}: ${l.t}</span><b class="${k===l.tasks.length?'ok':'no'}">${k}/${l.tasks.length}</b></li>`}).join('')}
-
-/* ---------- PDF ---------- */
-const PDFMAP={'→':'->','≈':'ca.','×':'x','≠':'nicht gleich','✓':'OK','…':'...','−':'-','‑':'-'};
-const clean=s=>String(s==null?'':s).replace(/[→≈×≠✓…−‑]/g,c=>PDFMAP[c]).replace(/[^\x00-\xFF„“”‚‘’–—€•]/g,'');
-const strip=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
-function buildPDF(){
- if(!window.jspdf)throw new Error('nolib');
- const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
- const L=18,R=192,Wd=R-L;let y=20;
- const need=h=>{if(y+h>282){doc.addPage();y=20}};
- const txt=(s,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);doc.setTextColor(o.c||'#111111');
-  const lines=doc.splitTextToSize(clean(s),Wd-(o.ind||0));lines.forEach(ln=>{need(5.2);doc.text(ln,L+(o.ind||0),y);y+=(o.s||10.5)*0.47});y+=o.after==null?1.5:o.after};
- const head=s=>{y+=3;need(14);doc.setFillColor('#ffd60a');doc.rect(L,y-5,Wd,8,'F');txt(s,{b:1,s:13,after:3})};
- const d=new Date();
- doc.setFillColor('#111111');doc.rect(0,0,210,30,'F');doc.setTextColor('#ffd60a');doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Datenakte - Abgabe',L,19);y=40;
- txt('Name: '+(S.name||'-'),{b:1,s:13});txt('Klasse: '+(S.klasse||'-')+'     Datum: '+d.toLocaleDateString('de-LU')+' '+d.toLocaleTimeString('de-LU',{hour:'2-digit',minute:'2-digit'}));
- txt('XP gesammelt: '+S.xp+'     Stationen fertig: '+LV.filter(l=>S.tasks['L_'+l.id]).length+' von '+LV.length);
- head('Teilnahme je Station');
- const TN={quiz:'Einstiegs-Check',fp:'Fingerabdruck verglichen',auction:'Blitz-Auktion',profile:'Werbeprofil gebaut',p1:'Partneraufgabe',q1:'Check',flip:'Feed vs. Wirklichkeit',algo:'Algorithmus-Spiel',slot:'Spielautomat',p2:'Partneraufgabe',q2:'Check',biz:'Geschäftsmodell-Quiz',shop:'Währungs-Trick',chest:'Mystery-Truhe',p3:'Partneraufgabe',q3g:'Check',fake:'Detektiv-Spiel',p4:'Partneraufgabe',q3:'Check',calc:'Wert-Rechner',vote:'Abstimmung',p5:'Partneraufgabe',q4:'Check',final:'Abschlussquiz',pakt:'Digital-Pakt',refl:'Reflexion'};
- LV.forEach(l=>txt(l.no+' - '+l.t+':  '+l.tasks.map(k=>TN[k]+(S.tasks[k]?' [x]':' [ ]')).join(', '),{after:2}));
- head('Ergebnisse der Checks');
- const sc=(qs,key)=>{const A=S.ans[key]||{};const n=Object.keys(A).length;return n<qs.length?'nicht fertig ('+n+'/'+qs.length+' beantwortet)':qs.filter((q,j)=>A[j]===q.c).length+' / '+qs.length};
- [['Einstiegs-Check (zählt nicht)',QZ,'quiz'],['Station 1',Q1,'q1'],['Station 2',Q2,'q2'],['Station 3: Geschäftsmodelle',BIZ,'biz'],['Station 3',Q3G,'q3g'],['Station 4: Detektiv-Spiel',QF,'fake'],['Station 4',Q3,'q3'],['Station 5',Q4,'q4']].forEach(r=>txt(r[0]+': '+sc(r[1],r[2]),{after:1}));
- if(S.vote)txt('Abstimmung KIDS Act: '+{ja:'dafür',nein:'dagegen',weiss:'unentschieden'}[S.vote]);
- head('Partneraufgaben');
- Object.keys(PT).forEach((id,n)=>{const P=PT[id],D=S.partner[id]||{who:'',a:[]};
-  txt('Station '+(n+1)+': '+P.t+(S.tasks[id]?'':'  (nicht erledigt)'),{b:1,s:11.5,after:1});
-  txt('Partner: '+(D.who||'-'),{after:1});
-  P.f.forEach((f,j)=>{txt(f,{b:1,s:10,ind:3,after:.5});txt((D.a[j]||'-').trim()||'-',{ind:3,after:2})});y+=2});
- head('Abschlussquiz');
- const F=S.final;
- if(!F||!F.done)txt('Nicht abgegeben.',{b:1,c:'#e4002b'});
- else{txt('Abgegeben am '+F.when+'   Punkte: '+F.score+' / '+FQ.length,{b:1,s:12});
-  FQ.forEach((q,i)=>{const a=F.ans[i];txt((i+1)+'. '+q.q,{b:1,s:10,after:.5});txt('Antwort: '+(a==null?'keine':q.o[a])+'   ['+(a===FKEY[i]?'richtig':'falsch')+']',{ind:3,s:10,c:a===FKEY[i]?'#0a7d3e':'#e4002b',after:2})});
-  FOPEN.forEach((f,k)=>{txt(f,{b:1,s:10.5,after:.5});txt((F.open[k]||'').trim()||'-',{ind:3,after:2.5})})}
- head('Mein Digital-Pakt');
- if(S.pakt.length)S.pakt.slice().sort((a,b)=>a-b).forEach(i=>txt('- '+PK[i],{after:1}));else txt('Keine Versprechen gewählt.');
- head('Mein Aha-Moment');txt((S.refl||'').trim()||'-');
- const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFontSize(8.5);doc.setTextColor('#777777');doc.setFont('helvetica','normal');doc.text(clean('Datenakte · '+(S.name||'')+' · '+(S.klasse||'')+' · Seite '+i+' von '+np),L,290)}
- return doc}
-const fname=()=>('Datenakte_'+(S.klasse||'')+'_'+(S.name||'Schueler')).replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g,'_')+'.pdf';
-function pdfErr(e){$('#pdfmsg').textContent=e&&e.message==='nolib'?'Die PDF-Funktion konnte nicht geladen werden. Bitte die App neu laden (mit Internet).':'Das PDF konnte hier nicht erstellt werden. In der Vorschau ist das gesperrt – in der installierten App funktioniert es.'}
-$('#pdfshare').onclick=async()=>{try{const doc=buildPDF();const blob=doc.output('blob');const file=new File([blob],fname(),{type:'application/pdf'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Datenakte'});$('#pdfmsg').textContent='Geteilt! Prüfe, ob es bei deiner Lehrkraft angekommen ist.'}
- else{doc.save(fname());$('#pdfmsg').textContent='Teilen geht hier nicht – das PDF wurde stattdessen gespeichert.'}}catch(e){if(e&&e.name==='AbortError')return;pdfErr(e)}};
-$('#pdfsave').onclick=()=>{try{buildPDF().save(fname());$('#pdfmsg').textContent='PDF erstellt. Auf dem iPad: Teilen-Symbol → „In Dateien sichern“ oder direkt an deine Lehrkraft schicken.'}catch(e){pdfErr(e)}};
-
-/* ---------- Reset ---------- */
-let arm=0;$('#reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='Wirklich alles löschen? Nochmal tippen';setTimeout(()=>{arm=0;e.target.textContent='Fortschritt löschen'},4000);return}
- try{localStorage.removeItem(K)}catch(x){}location.hash='start';location.reload()};
-
-/* ---------- Router ---------- */
-const inited={};
-function route(){let h=location.hash.slice(1)||'start';if(!document.getElementById('v-'+h))h='start';
- if(!S.name&&h!=='start'&&h!=='lehrer')h='start';
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
- if(h==='start')hub();if(h==='abgabe')status();if(h==='final')finalQuiz();
- if(!inited[h]){inited[h]=1;
-  if(h==='quiz')quiz($('#q-quiz'),QZ,'quiz','quiz',{label:'Geheimnis gelüftet:',verdict,next:'tracking',nextT:'Weiter zu Station 1',bonus:20});
-  if(h==='tracking'){initFP();partner('p1');quiz($('#q-q1'),Q1,'q1','q1',{next:'social',nextT:'Weiter zu Station 2'})}
-  if(h==='social'){partner('p2');quiz($('#q-q2'),Q2,'q2','q2',{next:'games',nextT:'Weiter zu Station 3'})}
-  if(h==='games'){quiz($('#q-biz'),BIZ,'biz','biz',{next:false,bonus:15});partner('p3');quiz($('#q-q3g'),Q3G,'q3g','q3g',{next:'fakes',nextT:'Weiter zu Station 4'})}
-  if(h==='fakes'){quiz($('#q-fake'),QF,'fake','fake',{bonus:20,next:false});partner('p4');quiz($('#q-q3'),Q3,'q3','q3',{next:'money',nextT:'Weiter zu Station 5'})}
-  if(h==='money'){partner('p5');quiz($('#q-q4'),Q4,'q4','q4',{next:'final',nextT:'Zum Abschlussquiz'})}}
- scrollTo(0,0)}
-addEventListener('hashchange',route);hud();route();
-if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
